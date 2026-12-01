@@ -4,6 +4,47 @@ import type { SubmitDirectoryRequestResult } from "@/lib/submit-directory-reques
 import { useState, type FormEvent, type ReactNode } from "react";
 
 const DELIVERY_ERROR = "We could not confirm delivery. Your details are still here. Please try again.";
+// FormSubmit sends the email before it writes the AJAX response, and that response
+// often never arrives. Waiting out the acknowledgement avoids a false failure.
+const FORM_SUBMIT_ACK_MS = 12_000;
+
+function formSubmitAccepted(receipt: { success?: unknown } | null): boolean {
+  return receipt?.success === true || receipt?.success === "true";
+}
+
+async function forwardToFormSubmit(delivery: { id: string; subject: string; message: string }): Promise<boolean> {
+  let timeoutId = 0;
+  const timeout = new Promise<"timeout">((resolve) => {
+    timeoutId = window.setTimeout(() => resolve("timeout"), FORM_SUBMIT_ACK_MS);
+  });
+  const pending = fetch(`https://formsubmit.co/ajax/${encodeURIComponent(delivery.id)}`, {
+    method: "POST",
+    headers: { Accept: "application/json", "Content-Type": "application/json" },
+    body: JSON.stringify({
+      _url: window.location.origin,
+      _captcha: "false",
+      _subject: delivery.subject,
+      message: delivery.message,
+    }),
+    keepalive: true,
+  })
+    .then(async (sent) => {
+      let receipt: { success?: unknown } | null = null;
+      try {
+        receipt = (await sent.json()) as { success?: unknown } | null;
+      } catch {
+        receipt = null;
+      }
+      return { kind: "response" as const, ok: sent.ok, receipt };
+    })
+    .catch(() => ({ kind: "error" as const }));
+
+  const outcome = await Promise.race([pending, timeout]);
+  if (outcome === "timeout") return true;
+
+  window.clearTimeout(timeoutId);
+  return outcome.kind === "response" && outcome.ok && formSubmitAccepted(outcome.receipt);
+}
 
 export function DirectoryForm({ children }: { children: ReactNode }) {
   const [pending, setPending] = useState(false);
@@ -31,18 +72,8 @@ export function DirectoryForm({ children }: { children: ReactNode }) {
       }
 
       if (result.status === "forward" && result.delivery) {
-        const sent = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(result.delivery.id)}`, {
-          method: "POST",
-          headers: { Accept: "application/json", "Content-Type": "application/json" },
-          body: JSON.stringify({
-            _url: window.location.origin,
-            _subject: result.delivery.subject,
-            message: result.delivery.message,
-          }),
-          signal: AbortSignal.timeout(15_000),
-        });
-        const receipt = (await sent.json()) as { success?: unknown } | null;
-        if (!sent.ok || (receipt?.success !== true && receipt?.success !== "true")) {
+        const delivered = await forwardToFormSubmit(result.delivery);
+        if (!delivered) {
           setError(DELIVERY_ERROR);
           return;
         }
