@@ -4,7 +4,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { siteConfig } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/next";
-import "./globals.css";
+import "@/app/globals.css";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -12,7 +12,7 @@ const dmSans = DM_Sans({
 });
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], display: "swap", variable: "--font-grotesk" });
 
-export const metadata: Metadata = {
+export const siteMetadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: siteConfig.name,
@@ -40,12 +40,12 @@ export const metadata: Metadata = {
   other: { "google-adsense-account": "ca-pub-9868896840591922" },
 };
 
-export const viewport: Viewport = {
+export const siteViewport: Viewport = {
   themeColor: "#131e32",
   colorScheme: "light",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export function SiteDocument({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-GB">
       <body className={`${dmSans.className} ${spaceGrotesk.variable} bg-paper text-ink antialiased`}>

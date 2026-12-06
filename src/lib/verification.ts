@@ -45,7 +45,7 @@ export function verificationSourceNote(level: VerificationLevel): string {
     case "first_party":
       return "Checked against information published by the facility.";
     case "secondary":
-      return "Checked against another current published source, not the facility's own website.";
+      return "Checked against a third-party listing or business profile. Confirm the current rate, booking terms and workshop address with the operator.";
     case "marketplace_current":
       return "A current marketplace listing described this workspace as available to hire.";
     case "conflicting":

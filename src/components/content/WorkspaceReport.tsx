@@ -28,6 +28,16 @@ export function WorkspaceReport() {
         <MethodologyNote />
       </div>
 
+      <section id="directory-updates" aria-labelledby="directory-updates-title" className="mt-10 scroll-mt-24">
+        <h2 id="directory-updates-title" className="text-2xl font-semibold text-navy">Directory updates</h2>
+        <h3 className="mt-3 font-semibold text-navy"><time dateTime="2026-12-06">6 December 2026</time></h3>
+        <ul className="mt-2 list-disc space-y-2 pl-5 leading-7 text-slate-700">
+          <li>Rechecked the public hire offer and booking contact for all 31 listed facilities. Listing pages now link to the evidence used for each check.</li>
+          <li>Removed the Iver starting price after finding conflicting published rates. Gravesend remains phone-booked, with its hire offer and contact information checked against separate public sources.</li>
+          <li>Recorded lift capacities where the operator publishes them and added side-by-side hire comparisons across all eight workspace categories.</li>
+        </ul>
+      </section>
+
       <section className="mt-10">
         <h2 className="text-2xl font-semibold text-navy">Published facilities</h2>
         <div className="mt-4">

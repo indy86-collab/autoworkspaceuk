@@ -3,7 +3,6 @@ import { GuideCardLink } from "@/components/content/GuideArticle";
 import { JsonLd } from "@/components/JsonLd";
 import { ListingGrid } from "@/components/ListingGrid";
 import { HeroSearch } from "@/components/HeroSearch";
-import listingImages from "@/data/listing-images.json";
 import { getWorkspaceReport } from "@/lib/dataset-insights";
 import { websiteJsonLd } from "@/lib/json-ld";
 import { getHomeGuides } from "@/lib/guides";
@@ -36,7 +35,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   const categories = getHomepageCategories();
   const categoryCounts = categories.map((category) => ({ category, count: getListingsByCategory(category.slug).length }));
-  const featured = getFeaturedListings(6, (listing) => Object.hasOwn(listingImages, listing.slug));
+  const featured = getFeaturedListings(6);
   const guides = getHomeGuides();
   const report = getWorkspaceReport();
   const areas = getPopulatedDiscoveryAreas();
@@ -147,7 +146,10 @@ export default function HomePage() {
               </p>
             ) : null}
           </div>
-          <Link href="/insights/uk-automotive-workspace-report" className="section-link">Read the report <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link href="/guides/cost-to-rent-a-vehicle-ramp" className="section-link">Ramp hire pricing study</Link>
+            <Link href="/insights/uk-automotive-workspace-report" className="section-link">Read the report <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
+          </div>
         </div>
       </section>
     </>

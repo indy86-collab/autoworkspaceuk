@@ -42,7 +42,7 @@ Do not rename it. The app reads that path only.
 
 Keep the JSON as an array of objects matching `Listing` in `src/lib/types.ts`. `src/lib/validate-listings.ts` checks every record when the app loads and when you run `npm run verify`. The build fails if a record is malformed, if a slug is duplicated, or if a category is missing from `src/lib/categories.ts`. Add a category there before using a new slug, and give it its own introduction rather than a renamed copy of another category.
 
-`source_url`, verification notes, and research wording stay in the data file. Public pages do not print the source URL or internal labels such as `secondary_current`, `marketplace_current`, or `conflicting`.
+Use `source_url` for a public page that supports the hire offer. The listing links to this evidence and describes the evidence type in plain language. Keep private research notes, messages and contact details out of that field.
 
 ## How to add or update a listing
 
@@ -168,3 +168,5 @@ npm start
 ```
 
 `/browse` accepts shareable filters such as `/browse?category=rent-a-ramp` and `/browse?location=liverpool`. Filtering runs against the JSON file. Listing suggestions, reports, and claim requests are emailed for manual review. They do not write to `listings.json`.
+
+For the monthly directory review, run `npm run report:maintenance -- --check-links`, open the source and booking links for flagged records, and check unresolved directory corrections in the review inbox. Verify redirected or blocked links in a browser. Update the checked date only after confirming the hire offer and contact route, and add substantive changes to the public workspace report. Record the source and reuse permission before restoring a facility photo.

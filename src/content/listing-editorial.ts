@@ -93,7 +93,7 @@ export const listingEditorial: Readonly<Partial<Record<string, ListingEditorial>
     bookingQuestion: "Can I get the off-peak hours I need, and when are the directions and access code sent?",
   },
   "ramp-garage-iver": {
-    overview: "Ramp Garage advertises two lifts for DIY and mobile mechanics in Iver. Its hire model assumes you bring your own tools, and the first hour is charged at a higher rate than later hours.",
+    overview: "Ramp Garage advertises two lifts for DIY and mobile mechanics in Iver. Bring your own tools and call for the current rate and workshop entrance before travelling.",
     bookingQuestion: "Can you confirm the workshop entrance, the lift capacity and whether I can leave used oil on site?",
   },
   "car-ramp-hire-gravesend": {

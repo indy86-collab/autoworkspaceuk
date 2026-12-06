@@ -2,6 +2,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { JsonLd } from "@/components/JsonLd";
 import { ListingGrid } from "@/components/ListingGrid";
+import { CategoryComparison } from "@/components/content/CategoryComparison";
 import { getCategoryEditorial } from "@/content/category-editorial";
 import { getCategory } from "@/lib/categories";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/json-ld";
@@ -104,7 +105,8 @@ export default async function CategoryPage(props: PageProps<"/category/[slug]">)
           </Link>
         ) : null}
       </nav>
-      <div className="mt-8">
+      <CategoryComparison slug={category.slug} listings={listings} />
+      <div id="workspace-listings" className="mt-8 scroll-mt-24">
         <ListingGrid listings={listings} />
       </div>
       {editorial ? (

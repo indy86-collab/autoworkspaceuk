@@ -76,9 +76,11 @@ export default function MethodologyPage() {
             <li>another current published source</li>
             <li>a current marketplace listing</li>
           </ul>
-          <p className="mt-4 leading-7 text-slate-700">
-            The listing page says, in plain language, whether the check used information published by the facility or another current source. Research notes and the address of a background source are not printed on the public page. Where the sources do not agree, the listing says the price and contact details should be treated as unresolved.
-          </p>
+          <ul className="mt-4 list-disc space-y-2 pl-5 leading-7 text-slate-700">
+            <li><strong>Operator’s published hire information</strong> links to the facility’s own hire or booking information.</li>
+            <li><strong>Published evidence for this listing</strong> links to a third-party listing, business profile or marketplace offer. Confirm the booking details directly before travelling.</li>
+            <li><strong>Details to check</strong> flags information that sources disagree on. We leave disputed rates out of comparisons.</li>
+          </ul>
         </section>
 
         <section className="mt-10">
@@ -89,6 +91,13 @@ export default function MethodologyPage() {
             </p>
             <p>
               Prices, tools, and access rules change. A starting price is shown only when one was recorded. VAT is marked as excluded only when the source said the rate excluded VAT. If VAT is not mentioned, the listing does not claim the price includes it.
+            </p>
+            <p>
+              We review older records, booking links and unresolved corrections each month. Our{" "}
+              <Link href="/insights/uk-automotive-workspace-report#directory-updates" className="font-semibold text-blue-700 hover:text-blue-800">
+                directory updates
+              </Link>{" "}
+              show what changed after a review.
             </p>
           </div>
         </section>

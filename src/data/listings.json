@@ -42,7 +42,11 @@
     ],
     "notes": "Former MOT station now focused on rent-a-ramp. First-party site explicitly advertises three indoor bays at 21 Charnock Road, Liverpool L9 7ET.",
     "source_url": "https://www.atcautocare.com/",
-    "last_verified": "2026-11-25"
+    "last_verified": "2026-12-06",
+    "vehicle_capacity": "3,000kg and 4,000kg two-post bays advertised. Confirm the assigned ramp.",
+    "restrictions": [
+      "Basic tools included. Some additional tools are hired separately."
+    ]
   },
   {
     "id": "rent-a-ramp-cardiff",
@@ -76,7 +80,7 @@
     ],
     "notes": "Current first-party site explicitly rents car garage ramps to individuals and businesses at 16 Ipswich Road, Cardiff.",
     "source_url": "https://www.rentarampcardiff.com/",
-    "last_verified": "2026-11-25"
+    "last_verified": "2026-12-06"
   },
   {
     "id": "gtg-edinburgh-workshop-hire",
@@ -118,7 +122,7 @@
     ],
     "notes": "Current first-party page offers one-day through long-term workshop/ramp hire for dealers, trainers and automotive businesses.",
     "source_url": "https://gtg.co.uk/venue-hire/workshop-hire-in-edinburgh/",
-    "last_verified": "2026-11-25"
+    "last_verified": "2026-12-06"
   },
   {
     "id": "gtg-wolverhampton-workshop-hire",
@@ -158,7 +162,7 @@
     ],
     "notes": "Professional workshop and ramp hire for manufacturers, fleet partners and automotive organisations. Single-day, multi-day and long-term hire is available.",
     "source_url": "https://gtg.co.uk/venue-hire/workshop-hire-in-wolverhampton/",
-    "last_verified": "2026-11-25"
+    "last_verified": "2026-12-06"
   },
   {
     "id": "anyday-rentals-heanor",
@@ -184,7 +188,7 @@
     },
     "phone": "01773 719222",
     "email": null,
-    "website": "https://anydayrentals.co.uk/ramp-hire/",
+    "website": "https://anydayrentals.co.uk/rent-a-ramp/",
     "pricing": {
       "summary": "Confirm the current hire price and included equipment directly before booking."
     },
@@ -194,7 +198,7 @@
     ],
     "notes": "Ramp hire is offered at Agate House, Heanor Gate Road. The operator publishes different rates and equipment on its two hire pages. Confirm the available days, lift capacity, supplied tools and current rate before booking.",
     "source_url": "https://anydayrentals.co.uk/rent-a-ramp/",
-    "last_verified": "2026-11-25",
+    "last_verified": "2026-12-06",
     "restrictions": [
       "Confirm hire price, lift capacity and included tools before booking"
     ]
@@ -266,7 +270,7 @@
     },
     "phone": "+44 7866 701450",
     "email": "TheCarBunker@gmail.com",
-    "website": "https://www.thecarbunker.co.uk/",
+    "website": "https://www.thecarbunker.co.uk/book-online",
     "pricing": {
       "hourly_from_gbp": 20,
       "summary": "Ramp rental from £20 for one hour; longer sessions available. Welder rental costs extra."
@@ -284,7 +288,12 @@
     ],
     "notes": "Current first-party site explicitly operates Newport's dedicated self-service garage with 3 x 3,500kg two-post lifts and workshop equipment.",
     "source_url": "https://www.thecarbunker.co.uk/book-online",
-    "last_verified": "2026-11-25"
+    "last_verified": "2026-12-06",
+    "vehicle_capacity": "3,500kg two-post lifts. One can take suitable vans; two are car only.",
+    "restrictions": [
+      "Welder rental is a separate booking",
+      "Select the car-and-van bay if booking for a van"
+    ]
   },
   {
     "id": "east-coast-cars-hoveton",
@@ -311,7 +320,7 @@
     },
     "phone": "07368 659377",
     "email": "sales@eastcoastcars.co.uk",
-    "website": "https://eastcoastcars.co.uk/",
+    "website": "https://eastcoastcars.co.uk/lift-ramp-hire-service/",
     "pricing": {
       "hourly_from_gbp": 25,
       "summary": "DIY ramp hire from £25/hour."
@@ -326,7 +335,7 @@
     ],
     "notes": "Staff assist with vehicle positioning; user remains responsible for work carried out.",
     "source_url": "https://eastcoastcars.co.uk/lift-ramp-hire-service/",
-    "last_verified": "2026-11-25",
+    "last_verified": "2026-12-06",
     "vehicle_capacity": "Maximum lift load 3,000kg",
     "restrictions": [
       "Bring your own power tools and specialist equipment",
@@ -358,7 +367,7 @@
     },
     "phone": "07543197477",
     "email": "d.b.a.garage@gmail.com",
-    "website": "https://bognorselfservicegarage.co.uk/",
+    "website": "https://bognorselfservicegarage.co.uk/prices/",
     "pricing": {
       "hourly_from_gbp": 40,
       "half_day_from_gbp": 130,
@@ -372,7 +381,7 @@
     ],
     "notes": "First-party site explicitly supports competent customers working on their own cars.",
     "source_url": "https://bognorselfservicegarage.co.uk/prices/",
-    "last_verified": "2026-11-25"
+    "last_verified": "2026-12-06"
   },
   {
     "id": "rent-a-ramp-northeast-stanley",
@@ -412,11 +421,12 @@
     ],
     "notes": "DIY mechanics explicitly welcomed.",
     "source_url": "https://rentarampnortheast.com/",
-    "last_verified": "2026-11-25",
+    "last_verified": "2026-12-06",
     "restrictions": [
       "By appointment only",
       "Late return fee of £10 per hour"
-    ]
+    ],
+    "vehicle_capacity": "3-tonne lift capacity"
   },
   {
     "id": "auto-barn-lovedean",
@@ -459,9 +469,10 @@
     ],
     "notes": "Saturday ramp hire, subject to availability.",
     "source_url": "https://autobarnmotorservices.co.uk/rent-a-ramp/",
-    "last_verified": "2026-11-25",
+    "last_verified": "2026-12-06",
     "restrictions": [
-      "Ramp hire on Saturdays, subject to availability"
+      "Saturday bookings only, subject to availability",
+      "Waste disposal and fault code reset cost £5 per service per vehicle"
     ]
   },
   {
@@ -487,7 +498,7 @@
     },
     "phone": "01789 269237",
     "email": "info@romanmotors.co.uk",
-    "website": "https://romanmotors.co.uk/",
+    "website": "https://romanmotors.co.uk/prices/",
     "pricing": {
       "half_day_from_gbp": 70,
       "day_from_gbp": 120,
@@ -508,7 +519,11 @@
     ],
     "notes": "Bookings available weekdays; Saturday by arrangement.",
     "source_url": "https://romanmotors.co.uk/prices/",
-    "last_verified": "2026-11-25"
+    "last_verified": "2026-12-06",
+    "vehicle_capacity": "3-tonne ramp",
+    "restrictions": [
+      "Saturday bookings by arrangement"
+    ]
   },
   {
     "id": "2pro-wells",
@@ -583,11 +598,12 @@
     ],
     "notes": "Dedicated DIY workshop near Carlisle.",
     "source_url": "https://www.rentarampcumbrialtd.co.uk/",
-    "last_verified": "2026-11-25",
+    "last_verified": "2026-12-06",
     "restrictions": [
       "£50 deposit required before each session",
       "£60 charge if the vehicle cannot leave the premises"
-    ]
+    ],
+    "vehicle_capacity": "4-tonne hoist"
   },
   {
     "id": "borders-ramp-hire",
@@ -633,9 +649,10 @@
     ],
     "notes": "Open to DIY mechanics, painters, valeters, hobbyists and enthusiasts.",
     "source_url": "https://www.clubjapanimports.com/store/Workshop-Hire-c143921530",
-    "last_verified": "2026-11-25",
+    "last_verified": "2026-12-06",
     "restrictions": [
       "Advance booking required",
+      "Hourly hire has a two-hour minimum",
       "Height limits apply; discuss your vehicle before booking"
     ]
   },
@@ -677,7 +694,7 @@
     ],
     "notes": "DIY-only service; open 7 days by enquiry/booking.",
     "source_url": "https://ramphireservices.co.uk/",
-    "last_verified": "2026-11-25",
+    "last_verified": "2026-12-06",
     "vehicle_capacity": "4.2-tonne safe working load"
   },
   {
@@ -748,7 +765,7 @@
     ],
     "notes": "The operator advertises a two-post ramp for servicing, repairs and project work. Confirm the rate and vehicle suitability before booking.",
     "source_url": "https://www.weil-king.co.uk/ramp-rental",
-    "last_verified": "2026-11-25"
+    "last_verified": "2026-12-06"
   },
   {
     "id": "ufixit-worcester",
@@ -774,7 +791,7 @@
     },
     "phone": "01905 726373",
     "email": null,
-    "website": "https://www.ufixit.uk/",
+    "website": "https://www.ufixit.uk/book-online",
     "pricing": {
       "hourly_from_gbp": 40,
       "summary": "Unsupervised spray-booth hire £40/hour; supervised £50/hour; prep bay £15/hour."
@@ -787,7 +804,7 @@
     ],
     "notes": "DIY paint spraying with supervised and unsupervised options.",
     "source_url": "https://www.ufixit.uk/book-online",
-    "last_verified": "2026-11-25"
+    "last_verified": "2026-12-06"
   },
   {
     "id": "dream-machine-workshop-bidford",
@@ -813,7 +830,7 @@
     },
     "phone": "07792 133206",
     "email": "thedreammachineworkshop@hotmail.com",
-    "website": "https://www.the-dream-machine-workshop.com/",
+    "website": "https://www.the-dream-machine-workshop.com/book-here",
     "pricing": {
       "hourly_from_gbp": 25,
       "summary": "Tier 1 workshop: £25 for one hour; longer tier bookings have different rates. Paint booth: £125/4 hours or £250/8 hours. Higher workshop tiers vary by equipment and skills."
@@ -827,7 +844,7 @@
     ],
     "notes": "Full-size booth suitable for vehicles including high-top campers; broader workshop/equipment hire also offered.",
     "source_url": "https://www.the-dream-machine-workshop.com/book-here",
-    "last_verified": "2026-11-25"
+    "last_verified": "2026-12-06"
   },
   {
     "id": "sr-nicholls-swinton",
@@ -851,7 +868,7 @@
     },
     "phone": "0161 637 1990",
     "email": "nichollsmotorservices@gmail.com",
-    "website": "https://nichollsmotorservices.co.uk/",
+    "website": "https://nichollsmotorservices.co.uk/services/",
     "pricing": {
       "summary": "Spray-booth hire available; price by enquiry."
     },
@@ -862,7 +879,7 @@
     ],
     "notes": "First-party site explicitly offers booth hire for customers carrying out their own repairs.",
     "source_url": "https://nichollsmotorservices.co.uk/services/",
-    "last_verified": "2026-11-25"
+    "last_verified": "2026-12-06"
   },
   {
     "id": "a-team-automotive-chessington",
@@ -888,7 +905,7 @@
     },
     "phone": "07551 212822",
     "email": "barker79@icloud.com",
-    "website": "https://ateamautomotive.co.uk/",
+    "website": "https://ateamautomotive.co.uk/contact-vehicle-repairs",
     "pricing": {
       "summary": "Hourly, daily and weekly rental options; quote required."
     },
@@ -902,7 +919,10 @@
     ],
     "notes": "Offers professional paint-booth hire and private garage bay hire for enthusiasts and tradespeople. Contact the operator for the exact premises before travelling.",
     "source_url": "https://ateamautomotive.co.uk/services-vehicle-repairs",
-    "last_verified": "2026-11-25"
+    "last_verified": "2026-12-06",
+    "restrictions": [
+      "Confirm the workshop address and vehicle dimensions before travelling"
+    ]
   },
   {
     "id": "spray-masters-derby",
@@ -942,7 +962,7 @@
     ],
     "notes": "Broader trade spray-booth rental; vehicle work is accepted only after suitability review.",
     "source_url": "https://www.spraymastersuk.co.uk/spray-painting-booth-hire-near-me/",
-    "last_verified": "2026-11-25"
+    "last_verified": "2026-12-06"
   },
   {
     "id": "paint-shop-pros-buckinghamshire",
@@ -1366,7 +1386,7 @@
     },
     "phone": "01865 407757",
     "email": "info@thisisyourgarage.com",
-    "website": "https://thisisyourgarage.com/",
+    "website": "https://thisisyourgarage.com/about/workshop/",
     "pricing": {
       "hourly_from_gbp": 36,
       "summary": "Workshop bay £36/hour Tuesday–Saturday, plus £6 consumables fee."
@@ -1387,7 +1407,12 @@
     ],
     "notes": "First-party site explicitly states that customers rent fully equipped bays and work on their own vehicles.",
     "source_url": "https://thisisyourgarage.com/about/workshop/",
-    "last_verified": "2026-11-25"
+    "last_verified": "2026-12-06",
+    "restrictions": [
+      "Initial induction required",
+      "£6 consumables fee per booking",
+      "Workshop closed Sunday and Monday"
+    ]
   },
   {
     "id": "ramp2rent-chesham",
@@ -1413,7 +1438,7 @@
     },
     "phone": "07715 201876",
     "email": null,
-    "website": "https://www.ramp2rent.com/",
+    "website": "https://www.ramp2rent.com/book-online",
     "pricing": {
       "hourly_from_gbp": 20,
       "day_from_gbp": 80,
@@ -1436,7 +1461,7 @@
     ],
     "notes": "Dedicated access-code workshop; first-time users receive lift safety briefing. Booking pages list Little Pressmore Farm, Vale Road, Chesham; site postcode HP5 3NS confirmed via other businesses at the same farm estate.",
     "source_url": "https://www.ramp2rent.com/book-online",
-    "last_verified": "2026-11-25",
+    "last_verified": "2026-12-06",
     "vehicle_capacity": "Maximum lift load 3,000 kg"
   },
   {
@@ -1464,20 +1489,22 @@
     },
     "phone": "07718 188390",
     "email": "info@rampgarage.co.uk",
-    "website": "http://www.rampgarage.co.uk",
+    "website": null,
     "pricing": {
-      "hourly_from_gbp": 20,
-      "summary": "£20 for the first hour, then £15/hour. Ask about longer bookings."
+      "summary": "Published offers disagree on the rate. Ask for a current quote before booking."
     },
     "equipment": [
       "2 vehicle ramps",
-      "BYOT setup",
-      "oil-disposal facility reported",
-      "well-lit indoor workspace"
+      "bring-your-own-tools setup",
+      "indoor workshop"
     ],
     "notes": "The operator’s LinkedIn page advertises two ramps for DIY and mobile mechanics at Unit S, High Street. Bring your own tools. Confirm the workshop entrance before visiting.",
     "source_url": "https://www.linkedin.com/company/rampgarage",
-    "last_verified": "2026-11-25"
+    "last_verified": "2026-12-06",
+    "restrictions": [
+      "Bring your own tools",
+      "Confirm the current workshop address by phone before travelling"
+    ]
   },
   {
     "id": "car-ramp-hire-gravesend",
@@ -1505,7 +1532,7 @@
     "email": null,
     "website": null,
     "pricing": {
-      "summary": "Hourly self-service ramp hire; current public rate not reliably exposed in the sources checked."
+      "summary": "Call to book and ask for the current hire rate."
     },
     "equipment": [
       "2-post lift",
@@ -1516,7 +1543,10 @@
     ],
     "notes": "The Fixter profile describes self-service ramp hire. Multiple current local directories put the Essex Road workshop at DA11 0SL. Call to confirm hire, price and directions before travelling.",
     "source_url": "https://www.fixter.co.uk/garage/car-ramp-hire",
-    "last_verified": "2026-11-25"
+    "last_verified": "2026-12-06",
+    "restrictions": [
+      "Book by phone in advance"
+    ]
   },
   {
     "id": "uk-auto-centre-high-wycombe",
@@ -1684,7 +1714,7 @@
     },
     "phone": "01744 302930",
     "email": "info@aps.co.uk",
-    "website": "https://www.autopaint-supplies.co.uk/",
+    "website": "https://www.autopaint-supplies.co.uk/pages/spray-booth-hire",
     "pricing": {
       "summary": "Heated booth rented on a day-rate basis (9am–5pm); additional hours charged. Current day price not publicly stated."
     },
@@ -1700,7 +1730,7 @@
     ],
     "notes": "First-party page explicitly rents the automotive spray booth to experienced or inexperienced users; technician advice is available.",
     "source_url": "https://www.autopaint-supplies.co.uk/pages/spray-booth-hire",
-    "last_verified": "2026-11-25"
+    "last_verified": "2026-12-06"
   },
   {
     "id": "macs-auto-detailing-leigh",
@@ -1725,7 +1755,7 @@
     },
     "phone": "0161 302 6434",
     "email": "info@macsautodetailing.co.uk",
-    "website": "https://macsautodetailing.co.uk/",
+    "website": "https://macsautodetailing.co.uk/products/macs-detailing-bay-day-booking",
     "pricing": {
       "day_from_gbp": 80,
       "summary": "£80 for a full-day detailing bay during store hours. Products cost extra; overnight use is not permitted."
@@ -1747,7 +1777,7 @@
     ],
     "notes": "First-party booking page explicitly offers the professional-grade bay to enthusiasts, detailers and other users.",
     "source_url": "https://macsautodetailing.co.uk/products/macs-detailing-bay-day-booking",
-    "last_verified": "2026-11-25"
+    "last_verified": "2026-12-06"
   },
   {
     "id": "autopia-service-centres-darwen",
@@ -1928,7 +1958,7 @@
     },
     "phone": "0141 950 5600",
     "email": null,
-    "website": "https://gtg.co.uk/",
+    "website": "https://gtg.co.uk/venue-hire/workshop-training-space-hire/",
     "pricing": {
       "summary": "Short- and long-term automotive workshop hire; quote required for Glasgow."
     },
@@ -1940,8 +1970,8 @@
       "training rooms"
     ],
     "notes": "Current first-party GTG pages explicitly state that automotive workshop hire is available at Glasgow for short and long periods. The facility is principally business/training oriented.",
-    "source_url": "https://gtg.co.uk/venue-hire/meeting-room-hire-in-glasgow/",
-    "last_verified": "2026-11-25"
+    "source_url": "https://gtg.co.uk/venue-hire/workshop-training-space-hire/",
+    "last_verified": "2026-12-06"
   },
   {
     "id": "auto-diy-glasgow",
@@ -2145,7 +2175,7 @@
     },
     "phone": "01382 722039",
     "email": "info@vdrauto.co.uk",
-    "website": "https://vdrauto.co.uk/",
+    "website": "https://vdrauto.co.uk/ramp-rental-dundee/",
     "pricing": {
       "hourly_from_gbp": 30,
       "half_day_from_gbp": 90,
@@ -2166,7 +2196,7 @@
     ],
     "notes": "DIY car and van ramp hire with online booking. The garage confirms vehicle suitability and operates the lift. Waste disposal and storage can be arranged for an additional fee.",
     "source_url": "https://vdrauto.co.uk/ramp-rental-dundee/",
-    "last_verified": "2026-11-25"
+    "last_verified": "2026-12-06"
   },
   {
     "id": "auto-opulence-norwich",
@@ -2191,7 +2221,7 @@
     },
     "phone": "01603 517142",
     "email": "valeting@autoopulence.co.uk",
-    "website": "https://autoopulence.co.uk/",
+    "website": "https://autoopulence.co.uk/category/valet-bay-hire",
     "pricing": {
       "summary": "Public hire: from £80/2 hours, £200/full day or £350/weekend. Trade hire: from £50/3 hours, £140/full day or £170/day with overnight access."
     },
@@ -2209,7 +2239,7 @@
     ],
     "notes": "Indoor valeting and detailing bay for public and trade customers. Bring your preferred products and agree specialist equipment requirements before booking.",
     "source_url": "https://autoopulence.co.uk/category/valet-bay-hire",
-    "last_verified": "2026-11-25"
+    "last_verified": "2026-12-06"
   },
   {
     "id": "sm-auto-tech-truro",
@@ -2247,7 +2277,7 @@
     ],
     "notes": "DIY ramp and workshop bay hire in Threemilestone. Contact the garage to agree the job, equipment and booking.",
     "source_url": "https://www.smautotech.co.uk/diy-car-repairs-and-vehicle-ramp-hire",
-    "last_verified": "2026-11-25"
+    "last_verified": "2026-12-06"
   },
   {
     "id": "pit-start-garage-park-royal",
@@ -2285,7 +2315,7 @@
     ],
     "notes": "Park Royal garage offering hourly bay and lift hire. Staff allocate the bay for your job and explain the available equipment.",
     "source_url": "https://www.pit-start-garage.co.uk/",
-    "last_verified": "2026-11-25"
+    "last_verified": "2026-12-06"
   },
   {
     "id": "ea-ramp-hire-bradwell",

@@ -175,6 +175,10 @@ export function ListingDetail({ listing }: { listing: Listing }) {
                 or a guarantee.
               </p>
               <p className="mt-4">
+                <a href={listing.source_url} className="text-sm font-semibold text-blue-700 hover:text-blue-800" rel="noreferrer" target="_blank">
+                  {listing.verification_level === "first_party" ? "Operator’s published hire information" : "Published evidence for this listing"}
+                </a>
+                {" · "}
                 <Link href="/methodology" className="text-sm font-semibold text-blue-700 hover:text-blue-800">
                   How verification works
                 </Link>
