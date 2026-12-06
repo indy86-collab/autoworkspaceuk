@@ -147,7 +147,7 @@
     "website": "https://gtg.co.uk/venue-hire/workshop-hire-in-wolverhampton/",
     "pricing": {
       "day_from_gbp": 225,
-      "summary": "Ramp hire starts at £225 for a full day; multi-day discounts by enquiry."
+      "summary": "Full-day ramp hire runs between 7:30am and 5:30pm. Ask about multi-day discounts."
     },
     "equipment": [
       "15 vehicle ramps",
@@ -158,7 +158,8 @@
     ],
     "notes": "Professional workshop and ramp hire for manufacturers, fleet partners and automotive organisations. Single-day, multi-day and long-term hire is available.",
     "source_url": "https://gtg.co.uk/venue-hire/workshop-hire-in-wolverhampton/",
-    "last_verified": "2026-11-25"
+    "last_verified": "2026-12-05",
+    "vehicle_capacity": "Light vehicles including SUVs on the ramps. Separate workshop space can accommodate buses and coaches."
   },
   {
     "id": "anyday-rentals-heanor",
@@ -1383,11 +1384,17 @@
       "engine cranes",
       "air tools",
       "diagnostic equipment",
-      "pullers and presses"
+      "pullers and presses",
+      "inspection lamp",
+      "bench vice"
     ],
     "notes": "First-party site explicitly states that customers rent fully equipped bays and work on their own vehicles.",
     "source_url": "https://thisisyourgarage.com/about/workshop/",
-    "last_verified": "2026-11-25"
+    "last_verified": "2026-12-05",
+    "restrictions": [
+      "Complete a safety induction before using the workshop.",
+      "Specialist equipment may cost extra."
+    ]
   },
   {
     "id": "ramp2rent-chesham",
@@ -2323,5 +2330,79 @@
     "notes": "A current advertiser offers DIY hire in the Great Yarmouth area. The exact premises and a direct operator contact need confirmation.",
     "source_url": "https://www.gumtree.com/p/car-replacement-parts/ramp-for-hire/1804604626",
     "last_verified": "2026-11-25"
+  },
+  {
+    "id": "raf-lakenheath-auto-hobby-complex",
+    "slug": "raf-lakenheath-auto-hobby-complex",
+    "name": "RAF Lakenheath Auto Hobby Complex",
+    "publish_status": "review",
+    "verification_level": "first_party",
+    "primary_category": "self-service-garage",
+    "categories": [
+      "self-service-garage",
+      "garage-bay-hire",
+      "vehicle-lift-hire",
+      "motorcycle-workspace"
+    ],
+    "audience": [
+      "consumer"
+    ],
+    "address": {
+      "line1": "RAF Lakenheath",
+      "city": "Lakenheath",
+      "region": "Suffolk",
+      "postcode": null,
+      "country": "GB"
+    },
+    "phone": null,
+    "email": null,
+    "website": "https://lakenheathfss.com/auto-hobby-complex/",
+    "pricing": {},
+    "equipment": [
+      "6 automotive lift bays",
+      "2 flat automotive bays",
+      "motorcycle lift",
+      "toolbox in each bay"
+    ],
+    "notes": "DIY automotive and motorcycle bays are available on a first-come basis. Check base access eligibility and photo rights before publication.",
+    "source_url": "https://lakenheathfss.com/auto-hobby-complex/",
+    "last_verified": "2026-12-05"
+  },
+  {
+    "id": "torque-lincoln",
+    "slug": "torque-lincoln",
+    "name": "Torque",
+    "publish_status": "live",
+    "verification_level": "first_party",
+    "primary_category": "self-service-garage",
+    "categories": [
+      "self-service-garage",
+      "vehicle-lift-hire"
+    ],
+    "audience": [
+      "consumer"
+    ],
+    "address": {
+      "line1": "Unit 4 Blackwood Court",
+      "city": "Lincoln",
+      "region": "Lincolnshire",
+      "postcode": "LN6 3AE",
+      "country": "GB"
+    },
+    "phone": "07921 581708",
+    "email": "charlie.mccabe@torquelifestyle.co.uk",
+    "website": "https://www.torquelifestyle.co.uk/",
+    "pricing": {
+      "summary": "Flex membership (£25) lets members book workshop time. Wrench (£65) includes two hours of lift time. Apex (£150) includes eight hours of lift time."
+    },
+    "equipment": [
+      "vehicle lifts"
+    ],
+    "notes": "Torque is a DIY garage and social club where members can book workshop time to work on their own cars.",
+    "restrictions": [
+      "Workshop access is through membership."
+    ],
+    "source_url": "https://www.torquelifestyle.co.uk/",
+    "last_verified": "2026-12-06"
   }
 ]

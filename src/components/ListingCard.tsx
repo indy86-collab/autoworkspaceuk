@@ -7,7 +7,7 @@ import { audienceLabel, formatVerifiedDate } from "@/lib/format";
 import { cardPriceLabel, formatPlace, orderedAudience } from "@/lib/public-listing";
 import type { Listing } from "@/lib/types";
 import { ArrowRight, MapPin } from "lucide-react";
-import Image from "next/image";
+import { ListingVisual } from "@/components/ListingVisual";
 import Link from "next/link";
 
 export function ListingCard({ listing, layout = "grid" }: { listing: Listing; layout?: "grid" | "results" }) {
@@ -15,14 +15,14 @@ export function ListingCard({ listing, layout = "grid" }: { listing: Listing; la
   const audience = orderedAudience(listing.audience);
   const features = compactFeatures(listing.equipment, 3);
   const price = cardPriceLabel(listing.pricing);
-  const imageUrl = listingImages[listing.slug as keyof typeof listingImages];
+  const visual = listingImages[listing.slug as keyof typeof listingImages];
   const isResult = layout === "results";
 
   return (
-    <article className={`card group relative flex h-full min-w-0 flex-col overflow-hidden hover:border-blue-300 ${isResult && imageUrl ? "sm:grid sm:grid-cols-[minmax(8.5rem,24%)_minmax(0,1fr)]" : ""}`}>
-      {imageUrl ? (
+    <article className={`card group relative flex h-full min-w-0 flex-col overflow-hidden hover:border-blue-300 ${isResult && visual ? "sm:grid sm:grid-cols-[minmax(8.5rem,24%)_minmax(0,1fr)]" : ""}`}>
+      {visual ? (
         <div className={`relative w-full shrink-0 bg-slate-100 ${isResult ? "aspect-[2.45/1] sm:aspect-auto" : "aspect-[2.25/1]"}`}>
-          <Image src={imageUrl} alt="" fill unoptimized className="object-cover" />
+          <ListingVisual asset={visual} name={listing.name} />
         </div>
       ) : null}
       <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">

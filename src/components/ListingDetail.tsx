@@ -24,7 +24,7 @@ import {
 } from "@/lib/public-listing";
 import type { Listing } from "@/lib/types";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
-import Image from "next/image";
+import { ListingVisual } from "@/components/ListingVisual";
 import Link from "next/link";
 import listingImages from "@/data/listing-images.json";
 
@@ -40,7 +40,7 @@ export function ListingDetail({ listing }: { listing: Listing }) {
   const address = publicAddress(listing);
   const categoryLabel = primaryCategoryName(listing);
   const mobileActions = listing.website || listing.phone || listing.email;
-  const imageUrl = listingImages[listing.slug as keyof typeof listingImages];
+  const visual = listingImages[listing.slug as keyof typeof listingImages];
   const breadcrumbs = [
     { name: "Home", path: "/" },
     {
@@ -62,7 +62,7 @@ export function ListingDetail({ listing }: { listing: Listing }) {
         ]}
       />
 
-      <header className={`mt-5 overflow-hidden rounded-2xl border border-line bg-white ${imageUrl ? "grid md:grid-cols-[minmax(0,1fr)_minmax(0,38%)]" : ""}`}>
+      <header className={`mt-5 overflow-hidden rounded-2xl border border-line bg-white ${visual ? "grid md:grid-cols-[minmax(0,1fr)_minmax(0,38%)]" : ""}`}>
         <div className="p-5 sm:p-8">
           <p className="inline-flex items-center gap-2 text-sm font-bold text-accent">
             {category ? <CategoryIcon name={category.icon} className="h-5 w-5" /> : null}
@@ -78,12 +78,9 @@ export function ListingDetail({ listing }: { listing: Listing }) {
             <span className="text-sm text-slate-600">Checked <time dateTime={listing.last_verified}>{checked}</time></span>
           </div>
         </div>
-        {imageUrl ? (
+        {visual ? (
           <figure className="relative min-h-40 border-t border-line bg-slate-100 md:min-h-52 md:border-t-0 md:border-l">
-            <Image src={imageUrl} alt="" fill unoptimized className="object-cover" />
-            <figcaption className="absolute right-3 bottom-3 rounded-md bg-ink/85 px-2.5 py-1.5 text-xs text-white">
-              Image from facility website
-            </figcaption>
+            <ListingVisual asset={visual} name={listing.name} showPhotoCredit />
           </figure>
         ) : null}
       </header>
