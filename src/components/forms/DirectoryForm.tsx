@@ -4,8 +4,6 @@ import type { SubmitDirectoryRequestResult } from "@/lib/submit-directory-reques
 import { useState, type FormEvent, type ReactNode } from "react";
 
 const DELIVERY_ERROR = "We could not confirm delivery. Your details are still here. Please try again.";
-// FormSubmit sends the email before it writes the AJAX response, and that response
-// often never arrives. Waiting out the acknowledgement avoids a false failure.
 const FORM_SUBMIT_ACK_MS = 12_000;
 
 function formSubmitAccepted(receipt: { success?: unknown } | null): boolean {
@@ -40,7 +38,7 @@ async function forwardToFormSubmit(delivery: { id: string; subject: string; mess
     .catch(() => ({ kind: "error" as const }));
 
   const outcome = await Promise.race([pending, timeout]);
-  if (outcome === "timeout") return true;
+  if (outcome === "timeout") return false;
 
   window.clearTimeout(timeoutId);
   return outcome.kind === "response" && outcome.ok && formSubmitAccepted(outcome.receipt);

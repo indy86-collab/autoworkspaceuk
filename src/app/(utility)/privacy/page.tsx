@@ -1,5 +1,6 @@
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
+import { formspreeFormId } from "@/lib/email";
 import { breadcrumbJsonLd } from "@/lib/json-ld";
 import { buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
@@ -15,6 +16,10 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function PrivacyPage() {
+  const formspree = Boolean(formspreeFormId());
+  const formProvider = formspree
+    ? { name: "Formspree", privacyUrl: "https://formspree.io/legal/privacy-policy/" }
+    : { name: "FormSubmit", privacyUrl: "https://formsubmit.co/privacy.pdf" };
   const breadcrumbs = [
     { name: "Home", path: "/" },
     { name: "Privacy", path: "/privacy" },
@@ -53,10 +58,10 @@ export default function PrivacyPage() {
 
           <h2 className="pt-4 text-xl font-semibold text-navy">Why we collect it</h2>
           <p>
-            We collect that information so we can review a suggested listing, a correction, or a claim. FormSubmit
+            We collect that information so we can review a suggested listing, a correction, or a claim. {formProvider.name}{" "}
             processes the submission and forwards it to our review inbox.{" "}
-            <a className="font-semibold text-blue-700 hover:underline" href="https://formsubmit.co/privacy.pdf">
-              FormSubmit privacy policy
+            <a className="font-semibold text-blue-700 hover:underline" href={formProvider.privacyUrl}>
+              {formProvider.name} privacy policy
             </a>
           </p>
           <p>
@@ -65,7 +70,8 @@ export default function PrivacyPage() {
 
           <h2 className="pt-4 text-xl font-semibold text-navy">How long we keep submissions</h2>
           <p>
-            FormSubmit says it retains submissions for 30 days. In our inbox, we keep submissions for as long as
+            {formspree ? "Formspree stores submissions in its dashboard. " : "FormSubmit says it retains submissions for 30 days. "}
+            In our inbox, we keep submissions for as long as
             needed to review them and, where relevant, to update or decline a listing.
           </p>
 

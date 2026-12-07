@@ -42,7 +42,7 @@ if (!report.ok) {
 
 if (!productionMode && report.missingRequiredProduction.length > 0) {
   console.log("");
-  console.log("Local development may continue without email delivery. Set DIRECTORY_FORMSUBMIT_ID for browser delivery.");
+  console.log("Local development may continue without email delivery. Set DIRECTORY_FORMSPREE_ID or the FormSubmit settings to enable delivery.");
 }
 
 console.log("");

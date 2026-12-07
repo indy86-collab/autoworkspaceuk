@@ -9,8 +9,6 @@ export interface EnvVariableDefinition {
 
 export const PRODUCTION_REQUIRED_ENV = [
   "NEXT_PUBLIC_SITE_URL",
-  "DIRECTORY_INBOX_EMAIL",
-  "DIRECTORY_FORMSUBMIT_ID",
 ] as const;
 
 export const OPTIONAL_ENV = ["TURNSTILE_SECRET_KEY", "NEXT_PUBLIC_TURNSTILE_SITE_KEY"] as const;
@@ -24,15 +22,21 @@ export const ENV_VARIABLES: readonly EnvVariableDefinition[] = [
   },
   {
     name: "DIRECTORY_INBOX_EMAIL",
-    requiredInProduction: true,
+    requiredInProduction: false,
     requiredInDevelopment: false,
     description: "Server-only recipient for FormSubmit delivery of listing, report, and claim emails.",
   },
   {
     name: "DIRECTORY_FORMSUBMIT_ID",
-    requiredInProduction: true,
+    requiredInProduction: false,
     requiredInDevelopment: false,
     description: "Public forwarding code from the FormSubmit activation email for browser delivery.",
+  },
+  {
+    name: "DIRECTORY_FORMSPREE_ID",
+    requiredInProduction: false,
+    requiredInDevelopment: false,
+    description: "Formspree form ID. When set, Formspree handles all directory email delivery.",
   },
   {
     name: "TURNSTILE_SECRET_KEY",
@@ -73,12 +77,16 @@ export function inspectEnvironment(
   env: NodeJS.ProcessEnv = process.env,
   productionMode = false,
 ): EnvCheckResult {
-  const requiredProduction = ENV_VARIABLES.filter((item) => item.requiredInProduction).map((item) => ({
+  const emailSettings = envPresence("DIRECTORY_FORMSPREE_ID", env) === "set"
+    ? ["DIRECTORY_FORMSPREE_ID"]
+    : ["DIRECTORY_INBOX_EMAIL", "DIRECTORY_FORMSUBMIT_ID"];
+  const isRequired = (item: EnvVariableDefinition) => item.requiredInProduction || emailSettings.includes(item.name);
+  const requiredProduction = ENV_VARIABLES.filter(isRequired).map((item) => ({
     name: item.name,
     presence: envPresence(item.name, env),
     description: item.description,
   }));
-  const optional = ENV_VARIABLES.filter((item) => !item.requiredInProduction).map((item) => ({
+  const optional = ENV_VARIABLES.filter((item) => !isRequired(item)).map((item) => ({
     name: item.name,
     presence: envPresence(item.name, env),
     description: item.description,

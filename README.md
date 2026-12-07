@@ -119,9 +119,9 @@ Not indexed:
 
 Set `NEXT_PUBLIC_SITE_URL` before production. See `.env.example`. The default canonical host is `https://www.autoworkspace.uk`.
 
-The Add Listing, Report Incorrect Information and Claim/Update Listing forms validate submissions at `POST /api/directory-request` and send them to FormSubmit through the visitor's browser. Set `DIRECTORY_FORMSUBMIT_ID` to the forwarding code from FormSubmit's activation email, keeping the recipient address out of public markup. The server-only `DIRECTORY_INBOX_EMAIL` is used by the server-side submission path. No API key or sender-domain setup is required.
+The Add Listing, Report Incorrect Information and Claim/Update Listing forms validate submissions at `POST /api/directory-request`. Set `DIRECTORY_FORMSPREE_ID` to the ID from the Formspree form endpoint, and configure the notification recipient in Formspree. The server sends the validated submission using that endpoint. No API key or sender-domain setup is required.
 
-FormSubmit sends a one-time activation email when it first receives a submission for the inbox. Activate the form and verify receipt with a fresh browser test on the production domain. The server-side relay can be rejected by FormSubmit on Vercel. In local development with neither email setting configured, the route validates and logs a development-only submission.
+If `DIRECTORY_FORMSPREE_ID` is unset, configure `DIRECTORY_FORMSUBMIT_ID` for browser delivery and `DIRECTORY_INBOX_EMAIL` for the FormSubmit server-side path. FormSubmit may block server-side delivery from Vercel. Verify inbox receipt with a fresh browser test on the production domain. In development without email settings, the route validates and logs a development-only submission.
 
 ## Development
 
