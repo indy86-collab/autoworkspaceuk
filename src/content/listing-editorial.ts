@@ -17,7 +17,7 @@ export const listingEditorial: Readonly<Partial<Record<string, ListingEditorial>
     bookingQuestion: "Which ramps can our delegates use, and can we reserve the classroom and any EV equipment for the same dates?",
   },
   "gtg-wolverhampton-workshop-hire": {
-    overview: "GTG Wolverhampton hires out workshop space to manufacturers, fleet partners and other automotive organisations. The site lists 15 vehicle ramps and space for heavier vehicles. Bookings can cover a day, a multi-day course or a longer arrangement.",
+    overview: "GTG Wolverhampton hires out workshop space to manufacturers, fleet partners and other automotive organisations. Its 15 ramps are suitable for light vehicles including SUVs. Separate workspace can accommodate buses and coaches. Bookings can cover a day, a multi-day course or a longer arrangement.",
     bookingQuestion: "How many bays can our group use at once, and which are suitable for the largest vehicle we plan to bring?",
   },
   "anyday-rentals-heanor": {

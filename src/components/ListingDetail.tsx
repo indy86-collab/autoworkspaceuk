@@ -24,7 +24,7 @@ import {
 } from "@/lib/public-listing";
 import type { Listing } from "@/lib/types";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
-import Image from "next/image";
+import { ListingVisual } from "@/components/ListingVisual";
 import Link from "next/link";
 import listingImages from "@/data/listing-images.json";
 
@@ -80,10 +80,7 @@ export function ListingDetail({ listing }: { listing: Listing }) {
         </div>
         {imageUrl ? (
           <figure className="relative min-h-40 border-t border-line bg-slate-100 md:min-h-52 md:border-t-0 md:border-l">
-            <Image src={imageUrl} alt="" fill unoptimized className="object-cover" />
-            <figcaption className="absolute right-3 bottom-3 rounded-md bg-ink/85 px-2.5 py-1.5 text-xs text-white">
-              Image from facility website
-            </figcaption>
+            <ListingVisual asset={imageUrl} name={listing.name} showPhotoCredit />
           </figure>
         ) : null}
       </header>

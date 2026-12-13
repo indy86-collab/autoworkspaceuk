@@ -151,7 +151,7 @@
     "website": "https://gtg.co.uk/venue-hire/workshop-hire-in-wolverhampton/",
     "pricing": {
       "day_from_gbp": 225,
-      "summary": "Ramp hire starts at £225 for a full day; multi-day discounts by enquiry."
+      "summary": "Ramp hire starts at £225 for a full day (07:30 to 17:30); multi-day discounts by enquiry."
     },
     "equipment": [
       "15 vehicle ramps",
@@ -160,9 +160,9 @@
       "heavy vehicle space",
       "tools and training equipment"
     ],
-    "notes": "Professional workshop and ramp hire for manufacturers, fleet partners and automotive organisations. Single-day, multi-day and long-term hire is available.",
+    "notes": "Professional workshop and ramp hire for manufacturers, fleet partners and automotive organisations. Single-day, multi-day and long-term hire is available. The ramps are for light vehicles including SUVs. Separate workspace can accommodate buses and coaches.",
     "source_url": "https://gtg.co.uk/venue-hire/workshop-hire-in-wolverhampton/",
-    "last_verified": "2026-12-06"
+    "last_verified": "2026-12-13"
   },
   {
     "id": "anyday-rentals-heanor",
@@ -1397,7 +1397,8 @@
       "2-post lifts",
       "scissor lifts",
       "mechanics tool kits",
-      "work benches",
+      "work benches with vices",
+      "inspection lamps",
       "exhaust extraction",
       "jacks",
       "engine cranes",
@@ -1407,11 +1408,12 @@
     ],
     "notes": "First-party site explicitly states that customers rent fully equipped bays and work on their own vehicles.",
     "source_url": "https://thisisyourgarage.com/about/workshop/",
-    "last_verified": "2026-12-06",
+    "last_verified": "2026-12-13",
     "restrictions": [
       "Initial induction required",
       "£6 consumables fee per booking",
-      "Workshop closed Sunday and Monday"
+      "Workshop closed Sunday and Monday",
+      "Specialist equipment may incur extra charges"
     ]
   },
   {
@@ -2353,5 +2355,43 @@
     "notes": "A current advertiser offers DIY hire in the Great Yarmouth area. The exact premises and a direct operator contact need confirmation.",
     "source_url": "https://www.gumtree.com/p/car-replacement-parts/ramp-for-hire/1804604626",
     "last_verified": "2026-11-25"
+  },
+  {
+    "id": "torque-lincoln",
+    "slug": "torque-lincoln",
+    "name": "Torque Lincoln",
+    "publish_status": "live",
+    "verification_level": "first_party",
+    "primary_category": "self-service-garage",
+    "categories": [
+      "self-service-garage",
+      "vehicle-lift-hire"
+    ],
+    "audience": [
+      "consumer"
+    ],
+    "address": {
+      "line1": "Unit 4 Blackwood Court",
+      "city": "Lincoln",
+      "region": "Lincolnshire",
+      "postcode": "LN6 3AE",
+      "country": "GB"
+    },
+    "phone": "07921 581708",
+    "email": "charlie.mccabe@torquelifestyle.co.uk",
+    "website": "https://www.torquelifestyle.co.uk/",
+    "pricing": {
+      "summary": "Rolling 30-day memberships: Flex (£25) lets members book workshop time. Wrench (£65) includes two hours of lift time; Apex (£150) includes eight hours."
+    },
+    "equipment": [
+      "vehicle lifts"
+    ],
+    "notes": "Torque is a DIY garage and social club where members can book workshop time to work on their own cars.",
+    "restrictions": [
+      "An active membership is required for regular workshop access",
+      "Minimum age 18"
+    ],
+    "source_url": "https://www.torquelifestyle.co.uk/",
+    "last_verified": "2026-12-13"
   }
 ]
