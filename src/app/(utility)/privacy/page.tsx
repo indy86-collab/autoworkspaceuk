@@ -80,7 +80,7 @@ export default function PrivacyPage() {
             Published listings contain business information researched from public sources: a business name, a place, contact details where they were found, prices, and equipment. They are not personal accounts. A phone number or email on a listing is the business contact that was recorded.
           </p>
           <p>
-            We use Vercel Web Analytics to understand aggregated activity such as page views, browser and device type, country, and referring pages. Vercel states that Web Analytics stores anonymised data and does not use cookies. We do not send names, email addresses, phone numbers, or form contents to analytics.
+            We use Vercel Web Analytics to understand aggregated activity such as page views, browser and device type, country, and referring pages. Vercel states that Web Analytics stores anonymised data and does not use cookies. On listing pages, we count clicks on call, email, booking and operator website links. The click details contain only the public listing identifier and the type of link, not the destination. We do not send names, email addresses, phone numbers, or form contents to analytics.
           </p>
           <p>
             You can read more in Vercel&apos;s{" "}

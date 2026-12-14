@@ -1,3 +1,4 @@
+import { ListingContactLink } from "@/components/ListingContactLink";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { EquipmentList } from "@/components/EquipmentList";
@@ -207,6 +208,19 @@ export function ListingDetail({ listing }: { listing: Listing }) {
   );
 }
 
+// Only count explicit booking destinations as booking intent; other operator
+// links are still useful, but a website visit does not imply a booking.
+function operatorLinkAction(website: string): "website" | "booking_link" {
+  try {
+    const path = new URL(website).pathname;
+    return /(?:^|\/)(?:book-online|book-here)(?:\/|$)|-day-booking\/?$/i.test(path)
+      ? "booking_link"
+      : "website";
+  } catch {
+    return "website";
+  }
+}
+
 function ListingContactPanel({ listing }: { listing: Listing }) {
   const price = cardPriceLabel(listing.pricing);
 
@@ -217,26 +231,28 @@ function ListingContactPanel({ listing }: { listing: Listing }) {
       <p className="mt-1 text-sm leading-6 text-slate-600">Confirm availability and book directly with the facility.</p>
       <div className="mt-4 space-y-2.5">
         {listing.website ? (
-          <a
+          <ListingContactLink
+            listingSlug={listing.slug}
+            action={operatorLinkAction(listing.website)}
             href={listing.website}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-primary w-full"
           >
             Visit operator website <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-          </a>
+          </ListingContactLink>
         ) : null}
         {listing.phone ? (
-          <a href={telHref(listing.phone)} className={`${listing.website ? "btn-secondary" : "btn-primary"} w-full`}>
+          <ListingContactLink listingSlug={listing.slug} action="call" href={telHref(listing.phone)} className={`${listing.website ? "btn-secondary" : "btn-primary"} w-full`}>
             <Phone aria-hidden="true" className="h-4 w-4" />
             {listing.phone}
-          </a>
+          </ListingContactLink>
         ) : null}
         {listing.email ? (
-          <a href={`mailto:${listing.email}`} className={`${listing.website || listing.phone ? "btn-secondary" : "btn-primary"} w-full`}>
+          <ListingContactLink listingSlug={listing.slug} action="email" href={`mailto:${listing.email}`} className={`${listing.website || listing.phone ? "btn-secondary" : "btn-primary"} w-full`}>
             <Mail aria-hidden="true" className="h-4 w-4 shrink-0" />
             <span className="truncate">{listing.email}</span>
-          </a>
+          </ListingContactLink>
         ) : null}
       </div>
     </aside>
@@ -249,6 +265,7 @@ function ListingMobileActions({ listing }: { listing: Listing }) {
       ? {
           href: listing.website,
           label: "Website",
+          kind: operatorLinkAction(listing.website),
           external: true,
           primary: true,
         }
@@ -257,14 +274,15 @@ function ListingMobileActions({ listing }: { listing: Listing }) {
       ? {
           href: telHref(listing.phone),
           label: "Call",
+          kind: "call" as const,
           external: false,
           primary: !listing.website,
         }
       : null,
     listing.email && !listing.website && !listing.phone
-      ? { href: `mailto:${listing.email}`, label: "Email", external: false, primary: true }
+      ? { href: `mailto:${listing.email}`, label: "Email", kind: "email" as const, external: false, primary: true }
       : null,
-  ].filter((item): item is { href: string; label: string; external: boolean; primary: boolean } => item !== null);
+  ].filter((item): item is { href: string; label: string; kind: "call" | "email" | "booking_link" | "website"; external: boolean; primary: boolean } => item !== null);
 
   if (actions.length === 0) {
     return null;
@@ -274,14 +292,16 @@ function ListingMobileActions({ listing }: { listing: Listing }) {
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
       <div className={`site-wrap grid gap-2 ${actions.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
         {actions.map((action) => (
-          <a
+          <ListingContactLink
             key={action.label}
+            listingSlug={listing.slug}
+            action={action.kind}
             href={action.href}
             className={action.primary ? "btn-primary min-h-12" : "btn-secondary min-h-12"}
             {...(action.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           >
             {action.label}
-          </a>
+          </ListingContactLink>
         ))}
       </div>
     </div>
