@@ -1470,7 +1470,7 @@
     "id": "ramp-garage-iver",
     "slug": "ramp-garage-iver",
     "name": "Ramp Garage",
-    "publish_status": "live",
+    "publish_status": "hold",
     "verification_level": "secondary",
     "primary_category": "rent-a-ramp",
     "categories": [
