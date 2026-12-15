@@ -1,6 +1,122 @@
 {
   "torque-lincoln": {
+    "kind": "photo",
+    "url": "https://images.squarespace-cdn.com/content/v1/6a43a96aecad9536499eef05/2d720cc2-05f1-4c8d-8db6-3dd3031c01ed/20261208_145725.jpg"
+  },
+  "atc-autocare-liverpool": {
+    "kind": "photo",
+    "url": "https://www.atcautocare.com/wp-content/uploads/2024/08/Red-Ramp-768x1024.jpg"
+  },
+  "rent-a-ramp-cardiff": {
+    "kind": "photo",
+    "url": "https://static.wixstatic.com/media/b12959_e48ea35602d54b56b91028d9941aead0~mv2.jpg"
+  },
+  "gtg-edinburgh-workshop-hire": {
+    "kind": "photo",
+    "url": "https://gtg.co.uk/media/wsypj2te/ws-clean-23.jpg?width=1600&height=1000&v=1dbe765fa2e8ef0"
+  },
+  "gtg-wolverhampton-workshop-hire": {
+    "kind": "photo",
+    "url": "https://gtg.co.uk/media/jmsni3am/090918apprentices_002.jpg?width=1600&height=1000&v=1db0e90463a58b0"
+  },
+  "anyday-rentals-heanor": {
     "kind": "logo",
-    "url": "https://images.squarespace-cdn.com/content/v1/6a43a96aecad9536499eef05/813e5377-d348-4faa-abaf-cf1f79edbd22/White+Cog.png?format=1500w"
+    "url": "https://anydayrentals.co.uk/wp-content/uploads/2023/08/0010.png"
+  },
+  "the-car-bunker-newport": {
+    "kind": "photo",
+    "url": "https://static.wixstatic.com/media/ad7966_0e12b11abb7745c2af201ecded5e155d~mv2.jpg"
+  },
+  "east-coast-cars-hoveton": {
+    "kind": "photo",
+    "url": "https://eastcoastcars.co.uk/wp-content/uploads/2025/02/rent-a-ramp.jpeg"
+  },
+  "dba-self-service-garage-bognor": {
+    "kind": "logo",
+    "url": "https://bognorselfservicegarage.co.uk/wp-content/uploads/2020/08/Untitled-1.png"
+  },
+  "rent-a-ramp-northeast-stanley": {
+    "kind": "photo",
+    "url": "https://rentarampnortheast.com/img/lift.png"
+  },
+  "auto-barn-lovedean": {
+    "kind": "logo",
+    "url": "https://autobarnmotorservices.co.uk/wp-content/uploads/2022/03/Autobarn-moto-services-WHITE.svg"
+  },
+  "roman-motors-stratford": {
+    "kind": "photo",
+    "url": "https://romanmotors.co.uk/wp-content/uploads/2023/07/img_4834-1.jpeg?w=1024"
+  },
+  "rent-a-ramp-cumbria": {
+    "kind": "photo",
+    "url": "https://www.rentarampcumbrialtd.co.uk/users/UserFiles/Image/home.jpg"
+  },
+  "borders-ramp-hire": {
+    "kind": "logo",
+    "url": "https://d2j6dbq0eux0bg.cloudfront.net/images/21852007/3402453357.jpg"
+  },
+  "ramp-hire-services-louth": {
+    "kind": "logo",
+    "url": "https://assets.cdn.filesafe.space/ODAfR9tgkS2geGOO3RKP/media/696029c70597df85a7ef0645.jpg"
+  },
+  "ufixit-worcester": {
+    "kind": "photo",
+    "url": "https://static.wixstatic.com/media/dbe569_44a575ed72e34417b47aa11793154504~mv2.jpg"
+  },
+  "dream-machine-workshop-bidford": {
+    "kind": "logo",
+    "url": "https://static.wixstatic.com/media/7e7070_322c686f6f8848a09816890eb85ec476~mv2.png"
+  },
+  "sr-nicholls-swinton": {
+    "kind": "logo",
+    "url": "https://nichollsmotorservices.co.uk/wp-content/uploads/2020/02/matt_logo_big.png"
+  },
+  "a-team-automotive-chessington": {
+    "kind": "logo",
+    "url": "https://assets.zyrosite.com/Aq2Gw4blZ0U1Gw1b/chatgpt-image-oct-12-2025-09_48_52-pm-AE07Gbp9V5S287Bq.png"
+  },
+  "spray-masters-derby": {
+    "kind": "logo",
+    "url": "https://www.spraymastersuk.co.uk/wp-content/uploads/2026/07/cropped-file_00000000ff8881f4a25fae825715c221-1-192x192.png"
+  },
+  "this-is-your-garage-culham": {
+    "kind": "photo",
+    "url": "https://thisisyourgarage.com/wp-content/uploads/2015/07/DMP_0563-e1437735199175.jpg"
+  },
+  "ramp2rent-chesham": {
+    "kind": "photo",
+    "url": "https://static.wixstatic.com/media/ae2a63_2e47f66f658e466faf0fd635677fb114~mv2.jpg"
+  },
+  "auto-paint-supplies-rainford": {
+    "kind": "photo",
+    "url": "https://www.autopaint-supplies.co.uk/cdn/shop/files/image0.jpg?v=1695840079&width=300"
+  },
+  "macs-auto-detailing-leigh": {
+    "kind": "logo",
+    "url": "https://macsautodetailing.co.uk/cdn/shop/files/macs-logo-main080922.png?width=500"
+  },
+  "gtg-glasgow-workshop-hire": {
+    "kind": "photo",
+    "url": "https://gtg.co.uk/media/8d83f8e00321f63/heavy-vehicle-maintenance-and-repair-hero.jpg?width=1200&height=800&v=1db0e904a424c60"
+  },
+  "vdr-auto-dundee": {
+    "kind": "photo",
+    "url": "https://vdrauto.co.uk/wp-content/themes/vdr-auto/assets/img/vdr-auto-photo-ramp-rental-dundee-640.webp?v=1797100835"
+  },
+  "auto-opulence-norwich": {
+    "kind": "logo",
+    "url": "https://autoopulence.co.uk/auto-opulence-logo.svg"
+  },
+  "sm-auto-tech-truro": {
+    "kind": "photo",
+    "url": "https://static.wixstatic.com/media/44ceee_eee38a58881545e0b15c480fd6d02484~mv2.jpg"
+  },
+  "weil-king-blackpool": {
+    "kind": "photo",
+    "url": "https://www.weil-king.co.uk/images/ramp.jpg"
+  },
+  "pit-start-garage-park-royal": {
+    "kind": "logo",
+    "url": "https://irp-cdn.multiscreensite.com/cfd7d013/dms3rep/multi/logo_auto_repair_white-101x97.svg"
   }
 }
