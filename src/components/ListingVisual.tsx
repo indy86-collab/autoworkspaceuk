@@ -23,7 +23,7 @@ export function ListingVisual({ asset, name, showPhotoCredit }: ListingVisualPro
       <Image src={typeof asset === "string" ? asset : asset.url} alt="" fill unoptimized className="object-cover" />
       {showPhotoCredit && (
         <figcaption className="absolute right-3 bottom-3 rounded-md bg-ink/85 px-2.5 py-1.5 text-xs text-white">
-          Image from facility website
+          {typeof asset !== "string" && asset.kind === "operator_photo" ? "Photo supplied by operator" : "Image from facility website"}
         </figcaption>
       )}
     </>
