@@ -2393,5 +2393,43 @@
     ],
     "source_url": "https://www.torquelifestyle.co.uk/",
     "last_verified": "2026-12-13"
+  },
+  {
+    "id": "mells-auto-repairs-frome",
+    "slug": "mells-auto-repairs-frome",
+    "name": "Mells Auto Repairs",
+    "publish_status": "live",
+    "verification_level": "first_party",
+    "primary_category": "rent-a-ramp",
+    "categories": [
+      "rent-a-ramp",
+      "vehicle-lift-hire"
+    ],
+    "audience": [
+      "consumer",
+      "trade"
+    ],
+    "address": {
+      "line1": "Unit N, Mells Pit Works",
+      "city": "Frome",
+      "region": "Somerset",
+      "postcode": "BA11 3RH",
+      "country": "GB"
+    },
+    "phone": "07716 460079",
+    "email": "mellsautorepairs@yahoo.com",
+    "website": "https://www.mellsautorepairs.com/",
+    "pricing": {
+      "hourly_from_gbp": 40,
+      "summary": "£40 per hour, with basic hand tools included."
+    },
+    "equipment": [
+      "Two-post vehicle lift",
+      "Basic hand tools included"
+    ],
+    "notes": "DIY ramp hire for private and trade customers. Book by phone, text or email. Hire hours: Monday to Saturday, 9am to 5pm. Usually only one ramp is available to hire at a time.",
+    "vehicle_capacity": "4,000kg lift limit.",
+    "source_url": "https://www.mellsautorepairs.com/",
+    "last_verified": "2026-12-16"
   }
 ]
