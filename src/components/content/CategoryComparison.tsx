@@ -1,3 +1,4 @@
+import { operatorConfirmation } from "@/lib/verification";
 import Link from "next/link";
 import { displayEquipmentList } from "@/lib/equipment";
 import { audienceLabel, formatVerifiedDate, priceRows } from "@/lib/format";
@@ -169,7 +170,9 @@ export function CategoryComparison({ slug, listings }: { slug: string; listings:
         {comparison.fields.map((field) => <span key={field}>{fieldLabels[field]}</span>)}
       </div>
       <ul className="divide-y divide-line border-t border-line lg:border-t-0">
-        {compared.map((listing) => (
+        {compared.map((listing) => {
+          const direct = operatorConfirmation(listing.slug);
+          return (
           <li key={listing.slug} className="grid gap-3 p-4 sm:px-6 lg:grid-cols-4 lg:gap-4">
             <div>
               <Link href={`/listing/${listing.slug}`} className="font-semibold text-blue-700 hover:underline">
@@ -178,9 +181,15 @@ export function CategoryComparison({ slug, listings }: { slug: string; listings:
               <p className="mt-1 text-sm text-slate-600">{formatPlace(listing)}</p>
               {isRamp || isLift ? (
                 <p className="mt-1 text-xs leading-5 text-slate-600">
-                  <a href={listing.source_url} className="underline decoration-slate-400 underline-offset-2"
-                    aria-label={`Operator source for ${listing.name}`}>Operator source</a>
-                  {" · "}<time dateTime={listing.last_verified}>{formatVerifiedDate(listing.last_verified)}</time>
+                  {direct ? (
+                    <time dateTime={direct.date}>{direct.label}</time>
+                  ) : (
+                    <>
+                      <a href={listing.source_url} className="underline decoration-slate-400 underline-offset-2"
+                        aria-label={`Operator source for ${listing.name}`}>Operator source</a>
+                      {" · "}<time dateTime={listing.last_verified}>{formatVerifiedDate(listing.last_verified)}</time>
+                    </>
+                  )}
                 </p>
               ) : null}
             </div>
@@ -193,7 +202,8 @@ export function CategoryComparison({ slug, listings }: { slug: string; listings:
               ))}
             </dl>
           </li>
-        ))}
+          );
+        })}
       </ul>
     </section>
   );

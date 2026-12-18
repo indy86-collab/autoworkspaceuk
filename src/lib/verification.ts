@@ -1,7 +1,17 @@
+import { formatVerifiedDate } from "@/lib/format";
 import type { Listing, VerificationLevel } from "@/lib/types";
 
 export const VERIFIED_LISTING_LABEL = "Verified listing";
 export const DETAILS_TO_CHECK_LABEL = "Details to check";
+
+const directConfirmations: Readonly<Partial<Record<string, string>>> = {
+  "mells-auto-repairs-frome": "2026-12-16",
+};
+
+export function operatorConfirmation(slug: string): { date: string; label: string } | null {
+  const date = directConfirmations[slug];
+  return date ? { date, label: `Confirmed directly by the operator on ${formatVerifiedDate(date)}` } : null;
+}
 
 export const VERIFIED_LISTING_HELP =
   "We found current published evidence that external customers can hire or use this automotive workspace.";
@@ -26,12 +36,13 @@ export interface PublicVerification {
  * Maps internal verification_level to public wording.
  * Raw codes such as first_party or marketplace_current are never returned.
  */
-export function publicVerification(listing: Pick<Listing, "verification_level">): PublicVerification {
+export function publicVerification(listing: Pick<Listing, "verification_level" | "slug">): PublicVerification {
   const conflicting = listing.verification_level === "conflicting";
-  const note = verificationSourceNote(listing.verification_level);
+  const direct = listing.verification_level === "first_party" ? operatorConfirmation(listing.slug) : null;
+  const note = direct ? `${direct.label}.` : verificationSourceNote(listing.verification_level);
   return {
     label: conflicting ? DETAILS_TO_CHECK_LABEL : VERIFIED_LISTING_LABEL,
-    help: conflicting ? note : VERIFIED_LISTING_HELP,
+    help: conflicting || direct ? note : VERIFIED_LISTING_HELP,
     note,
   };
 }
@@ -57,7 +68,7 @@ export function verificationSourceNote(level: VerificationLevel): string {
 export function verificationSourceSummary(level: VerificationLevel): string {
   switch (level) {
     case "first_party":
-      return "Facility's own published information";
+      return "Facility’s published information or direct confirmation";
     case "secondary":
       return "Another current published source";
     case "marketplace_current":

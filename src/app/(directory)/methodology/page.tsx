@@ -28,7 +28,7 @@ export default function MethodologyPage() {
         <h1 className="text-3xl font-semibold tracking-tight text-navy sm:text-4xl">How AutoWorkspace UK Verifies Listings</h1>
         <div className="mt-6 space-y-4 leading-7 text-slate-700">
           <p>
-            {siteConfig.name} publishes a facility only where there is current evidence that someone outside the business can hire or use the space or equipment. The check is of published information. We do not physically inspect facilities, and a listing is not a statement that we have visited the premises or tested the lift.
+            {siteConfig.name} publishes a facility only where there is current evidence that someone outside the business can hire or use the space or equipment. We check public sources or confirm hire details directly with the operator. We do not physically inspect facilities, and a listing is not a statement that we have visited the premises or tested the lift.
           </p>
         </div>
 
@@ -71,12 +71,14 @@ export default function MethodologyPage() {
           <p className="mt-4 leading-7 text-slate-700">A listing needs current evidence from at least one of these:</p>
           <ul className="mt-4 list-disc space-y-2 pl-5 leading-7 text-slate-700">
             <li>the facility&apos;s own website</li>
+            <li>direct confirmation from the operator</li>
             <li>a booking page</li>
             <li>an official business profile</li>
             <li>another current published source</li>
             <li>a current marketplace listing</li>
           </ul>
           <ul className="mt-4 list-disc space-y-2 pl-5 leading-7 text-slate-700">
+            <li><strong>Confirmed directly by the operator</strong> means the hire details were supplied to us by the facility on the date shown. A separate operator website link is for business and contact information.</li>
             <li><strong>Operator’s published hire information</strong> links to the facility’s own hire or booking information.</li>
             <li><strong>Published evidence for this listing</strong> links to a third-party listing, business profile or marketplace offer. Confirm the booking details directly before travelling.</li>
             <li><strong>Details to check</strong> flags information that sources disagree on. We leave disputed rates out of comparisons.</li>

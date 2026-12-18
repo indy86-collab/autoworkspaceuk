@@ -1,3 +1,4 @@
+import { operatorConfirmation } from "@/lib/verification";
 import { ListingContactLink } from "@/components/ListingContactLink";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -37,6 +38,7 @@ export function ListingDetail({ listing }: { listing: Listing }) {
   const business = localBusinessJsonLd(listing);
   const overview = publicOverview(listing);
   const editorial = listingEditorial[listing.slug];
+  const direct = listing.verification_level === "first_party" ? operatorConfirmation(listing.slug) : null;
   const bookingQuestion = editorial?.bookingQuestion;
   const audience = orderedAudience(listing.audience);
   const address = publicAddress(listing);
@@ -163,19 +165,23 @@ export function ListingDetail({ listing }: { listing: Listing }) {
             <section className="rounded-xl border border-line bg-paper p-5">
               <h2 className="text-xl font-semibold text-navy">Verified by AutoWorkspace UK</h2>
               <p className="mt-3 font-medium text-navy">Last checked {checked}</p>
-              <p className="mt-3 leading-7 text-slate-700">{VERIFIED_LISTING_HELP}</p>
-              {listing.verification_level === "conflicting" ? (
+              {!direct ? <p className="mt-3 leading-7 text-slate-700">{VERIFIED_LISTING_HELP}</p> : null}
+              {direct ? (
+                <p className="mt-3 leading-7 text-slate-700">
+                  {direct.label}. The operator confirmed the rate, included hand tools and lift limit. The website below is for business and contact information.
+                </p>
+              ) : listing.verification_level === "conflicting" ? (
                 <p className="mt-3 leading-7 text-slate-700">{verificationNote(listing.verification_level)}</p>
               ) : (
                 <p className="mt-3 text-sm leading-6 text-slate-700">{verificationNote(listing.verification_level)}</p>
               )}
               <p className="mt-3 text-sm leading-6 text-slate-600">
-                This is a check of published evidence. It is not a physical inspection, an endorsement, a certification,
+                This is an evidence check, not a physical inspection, an endorsement, a certification,
                 or a guarantee.
               </p>
               <p className="mt-4">
                 <a href={listing.source_url} className="text-sm font-semibold text-blue-700 hover:text-blue-800" rel="noreferrer" target="_blank">
-                  {listing.verification_level === "first_party" ? "Operator’s published hire information" : "Published evidence for this listing"}
+                  {direct ? "Operator website" : listing.verification_level === "first_party" ? "Operator’s published hire information" : "Published evidence for this listing"}
                 </a>
                 {editorial?.additionalSource ? (
                   <>
