@@ -36,7 +36,8 @@ export function ListingDetail({ listing }: { listing: Listing }) {
   const checked = formatVerifiedDate(listing.last_verified);
   const business = localBusinessJsonLd(listing);
   const overview = publicOverview(listing);
-  const bookingQuestion = listingEditorial[listing.slug]?.bookingQuestion;
+  const editorial = listingEditorial[listing.slug];
+  const bookingQuestion = editorial?.bookingQuestion;
   const audience = orderedAudience(listing.audience);
   const address = publicAddress(listing);
   const categoryLabel = primaryCategoryName(listing);
@@ -176,6 +177,14 @@ export function ListingDetail({ listing }: { listing: Listing }) {
                 <a href={listing.source_url} className="text-sm font-semibold text-blue-700 hover:text-blue-800" rel="noreferrer" target="_blank">
                   {listing.verification_level === "first_party" ? "Operator’s published hire information" : "Published evidence for this listing"}
                 </a>
+                {editorial?.additionalSource ? (
+                  <>
+                    {" · "}
+                    <a href={editorial.additionalSource.url} className="text-sm font-semibold text-blue-700 hover:text-blue-800" rel="noreferrer" target="_blank">
+                      {editorial.additionalSource.label}
+                    </a>
+                  </>
+                ) : null}
                 {" · "}
                 <Link href="/methodology" className="text-sm font-semibold text-blue-700 hover:text-blue-800">
                   How verification works

@@ -59,7 +59,7 @@ const categories: readonly CategoryDefinition[] = [
       "Find rent-a-ramp and car ramp hire near you in the UK. Compare verified facilities, recorded prices, vehicle lifts, tools and who can book.",
     introduction: [
       "Rent-a-ramp facilities let you hire a car ramp, vehicle lift, and the bay around it by the hour or session. You carry out the job, or you bring someone with you. The site is not taking the car in as a repair customer.",
-      "People use these bays for brakes, exhausts, suspension, and underbody inspections where the vehicle needs to be raised safely. What you get for the booking is only what that listing records: the lift, any tools, and the time period. Access rules, insurance, and disposal of old parts differ by site.",
+      "Start by comparing the cost of the whole slot. A lower hourly rate can still cost more if there is a minimum booking, a consumables fee, or an extra charge for tools or waste disposal. The comparison below keeps the operator’s rate and booking terms together.",
     ],
     faqs: [
       {
@@ -315,7 +315,7 @@ const categories: readonly CategoryDefinition[] = [
       "Find car lift and vehicle lift hire near you, including two-post and four-post lifts in UK workshop bays. This is not an MOT booking.",
     introduction: [
       "Vehicle lift hire means the lift is the thing being hired. Sometimes that is a two-post or four-post lift inside a bay you visit. Sometimes a business hires out mobile lifting equipment. The address and notes say which of those the record is. This directory does not assume the lift is delivered.",
-      "A listing here is not a certificate that the lift is suitable for your vehicle, and it is not an MOT bay. Ask the operator about the inspection of the equipment and the weight rating. Use the price only when a rate is printed on the listing.",
+      "Use this page when the lift itself decides where you can book. Find the lift type and published capacity first, then confirm the assigned bay, vehicle weight and clearance with the operator. A published rating is not a compatibility check or an MOT booking.",
     ],
     faqs: [
       {

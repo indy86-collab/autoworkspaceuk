@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { displayEquipmentList } from "@/lib/equipment";
-import { audienceLabel, priceRows } from "@/lib/format";
+import { audienceLabel, formatVerifiedDate, priceRows } from "@/lib/format";
 import { formatPlace, orderedAudience, publicPriceSummary } from "@/lib/public-listing";
 import type { Listing } from "@/lib/types";
 
@@ -19,8 +19,8 @@ const fieldLabels: Record<ComparisonField, string> = {
 
 const comparisons: Record<string, { title: string; description: string; fields: ComparisonField[] }> = {
   "rent-a-ramp": {
-    title: "Compare ramp sessions",
-    description: "Check the booking length, equipment, minimum hire and any extra charges before comparing two rates.",
+    title: "Compare published ramp hire prices and booking terms",
+    description: "Compare the whole session, not just the hourly rate. Check the minimum booking, separate fees and what is included. Ask the operator for a total if VAT or a charge is not stated.",
     fields: ["rates", "equipment", "conditions"],
   },
   "self-service-garage": {
@@ -30,7 +30,7 @@ const comparisons: Record<string, { title: string; description: string; fields: 
   },
   "vehicle-lift-hire": {
     title: "Compare lifts by type and capacity",
-    description: "Choose a lift that suits the vehicle and the work. Confirm the assigned bay and who operates the lift before booking.",
+    description: "Start with the lift type and rated capacity, not the hourly price. Ask the operator to confirm the assigned lift, the vehicle’s lifting points and who will operate it. These are recorded specifications, not a confirmation that your vehicle fits.",
     fields: ["lift", "operation", "access"],
   },
   "spray-booth-hire": {
@@ -69,10 +69,13 @@ const boothSetup: Record<string, string> = {
   "auto-paint-supplies-rainford": "Heated booth on a day session. Ask about prep space and supervision.",
 };
 
+const specifiedLiftType = /\b(?:(?:2|two|4|four)[- ]post|scissor|in[- ]ground)\b/i;
 const liftEquipment = /\b(?:lifts?|ramps?|vehicle hoist)\b/i;
 
 const liftOperation: Record<string, string> = {
   "vdr-auto-dundee": "Garage staff operate the lift.",
+  "pit-start-garage-park-royal": "Staff assign the bay and explain the lift. Ask who operates it during the booking.",
+  "anyday-rentals-heanor": "One hire page says staff position the vehicle and demonstrate the lift. Confirm that for your slot.",
   "auto-barn-lovedean": "Staff place the vehicle and demonstrate the lift. Confirm who operates it during the session.",
   "east-coast-cars-hoveton": "Staff assess and position the vehicle. Confirm who operates the lift during the session.",
 };
@@ -121,17 +124,43 @@ export function CategoryComparison({ slug, listings }: { slug: string; listings:
   const comparison = comparisons[slug];
   if (!comparison || listings.length === 0) return null;
 
-  const showPricingStudy = slug === "rent-a-ramp" || slug === "self-service-garage" || slug === "vehicle-lift-hire";
+  const isRamp = slug === "rent-a-ramp";
+  const isLift = slug === "vehicle-lift-hire";
+  // Keep incomplete records available as listings without presenting their
+  // unknown terms as comparable rates or ratings.
+  const compared = isRamp
+    ? listings.filter((item) => item.verification_level === "first_party" && hireRates(item).includes("£"))
+    : isLift
+      ? listings.filter((item) => item.verification_level === "first_party" && (item.vehicle_capacity || item.equipment.some((entry) => specifiedLiftType.test(entry))))
+      : listings;
+  if (compared.length === 0) return null;
+  const showPricingStudy = isRamp || slug === "self-service-garage";
 
   return (
     <section aria-labelledby="facility-comparison" className="mt-8 rounded-2xl border border-line bg-white">
       <div className="p-4 sm:p-6">
         <h2 id="facility-comparison" className="section-title">{comparison.title}</h2>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-700">{comparison.description}</p>
+        {isRamp || isLift ? (
+          <p className="mt-2 text-sm leading-6 text-slate-600">
+            {isRamp
+              ? `${compared.length} of ${listings.length} workspaces have operator-sourced prices shown below. All workspaces, including those that quote on request, are in the listings.`
+              : `${compared.length} of ${listings.length} workspaces have an operator-sourced lift type or capacity shown below. Where a rating is missing, confirm it before booking.`}
+          </p>
+        ) : null}
         <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
           <a href="#workspace-listings" className="section-link">Jump to listing cards</a>
           {showPricingStudy ? (
             <Link href="/guides/cost-to-rent-a-vehicle-ramp" className="section-link">See the UK ramp hire pricing study</Link>
+          ) : null}
+          {isRamp ? (
+            <Link href="/category/vehicle-lift-hire" className="section-link">Compare lift types and capacities instead</Link>
+          ) : null}
+          {isLift ? (
+            <>
+              <Link href="/guides/two-post-vs-four-post-vehicle-lifts" className="section-link">Two-post vs four-post: how to choose</Link>
+              <Link href="/category/rent-a-ramp" className="section-link">Compare session prices instead</Link>
+            </>
           ) : null}
         </div>
       </div>
@@ -140,13 +169,20 @@ export function CategoryComparison({ slug, listings }: { slug: string; listings:
         {comparison.fields.map((field) => <span key={field}>{fieldLabels[field]}</span>)}
       </div>
       <ul className="divide-y divide-line border-t border-line lg:border-t-0">
-        {listings.map((listing) => (
+        {compared.map((listing) => (
           <li key={listing.slug} className="grid gap-3 p-4 sm:px-6 lg:grid-cols-4 lg:gap-4">
             <div>
               <Link href={`/listing/${listing.slug}`} className="font-semibold text-blue-700 hover:underline">
                 {listing.name}
               </Link>
               <p className="mt-1 text-sm text-slate-600">{formatPlace(listing)}</p>
+              {isRamp || isLift ? (
+                <p className="mt-1 text-xs leading-5 text-slate-600">
+                  <a href={listing.source_url} className="underline decoration-slate-400 underline-offset-2"
+                    aria-label={`Operator source for ${listing.name}`}>Operator source</a>
+                  {" · "}<time dateTime={listing.last_verified}>{formatVerifiedDate(listing.last_verified)}</time>
+                </p>
+              ) : null}
             </div>
             <dl className="grid gap-3 text-sm leading-6 text-slate-700 sm:grid-cols-3 lg:col-span-3 lg:gap-4">
               {comparison.fields.map((field) => (

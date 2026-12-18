@@ -27,7 +27,7 @@ const editorial: Record<string, CategoryEditorial> = {
       "Which tools you must bring, and what happens if the car cannot leave on time.",
     ],
     relatedCategorySlugs: ["self-service-garage", "vehicle-lift-hire", "garage-bay-hire"],
-    relatedGuideSlugs: [guideSlug.rentARamp, guideSlug.pricing, guideSlug.lifts],
+    relatedGuideSlugs: [guideSlug.rentARamp, guideSlug.checklist],
     extraFaqs: [
       {
         question: "Do I need to be experienced?",
@@ -244,7 +244,7 @@ const editorial: Record<string, CategoryEditorial> = {
       "That this is not an MOT booking and not a repair carried out for you.",
     ],
     relatedCategorySlugs: ["rent-a-ramp", "self-service-garage", "automotive-workshop-hire"],
-    relatedGuideSlugs: [guideSlug.lifts, guideSlug.pricing, guideSlug.checklist],
+    relatedGuideSlugs: [guideSlug.checklist, guideSlug.trade],
     extraFaqs: [
       {
         question: "How do I know the lift can take my vehicle?",

@@ -1,15 +1,16 @@
 interface ListingEditorial {
   overview: string;
   bookingQuestion: string;
+  additionalSource?: { url: string; label: string };
 }
 
 export const listingEditorial: Readonly<Partial<Record<string, ListingEditorial>>> = {
   "atc-autocare-liverpool": {
-    overview: "ATC has three indoor hire bays, including two-post lifts rated at three and four tonnes. The bays differ in the equipment provided, so the lift rating and the tools needed for the job both matter when choosing a slot.",
+    overview: "ATC publishes separate equipment lists for its three indoor bays. The red two-post ramp is rated for 3,000 kg and lists an electric impact gun; the black two-post ramp is rated for 4,000 kg. Both list a gearbox stand and hand tools. If you need headlight or wheel-alignment equipment, ask about the separate pre-MOT bay. Hiring it does not include an MOT test.",
     bookingQuestion: "Which bay has the lift rating and tools I need, and which items cost extra to hire?",
   },
   "rent-a-ramp-cardiff": {
-    overview: "The Ipswich Road garage hires out ramps to private motorists and businesses. It advertises both short and longer bookings. The duration and vehicle are the two details to establish before comparing its quote with an hourly or full-day rate elsewhere.",
+    overview: "The operator advertises short and extended ramp hire for private motorists and businesses on Ipswich Road. We could not verify a public rate, the lift rating or included tools from its hire page. Give the operator your vehicle and preferred session length before using its quote to compare with a priced listing.",
     bookingQuestion: "What does the slot cost for my vehicle and job, and what equipment comes with it?",
   },
   "gtg-edinburgh-workshop-hire": {
@@ -21,8 +22,9 @@ export const listingEditorial: Readonly<Partial<Record<string, ListingEditorial>
     bookingQuestion: "How many bays can our group use at once, and which are suitable for the largest vehicle we plan to bring?",
   },
   "anyday-rentals-heanor": {
-    overview: "Anyday hires out ramp space at Agate House with an air supply. Its two published hire offers list different rates, equipment and booking days. Ask the operator to confirm which offer applies to the slot you want.",
+    overview: "Anyday publishes two different hire offers. One lists £20/hour with a two-hour minimum and says hand tools are not supplied. Its other page lists timed half-day and full-day packages with workshop equipment, but mentions Saturday availability alongside weekday rates. We have not used either set of figures as the current price. Ask which offer applies before travelling.",
     bookingQuestion: "Which lift will I get, what tools should I bring, and what is the total for that slot?",
+    additionalSource: { url: "https://anydayrentals.co.uk/ramp-hire/", label: "Operator’s other hire offer" },
   },
   "the-car-bunker-newport": {
     overview: "The Car Bunker rents out three 3.5-tonne two-post lifts in Newport. For jobs that go beyond an inspection, the workshop also lists gearbox jacks, an engine hoist and a bearing press. Welding equipment is an extra on the applicable booking.",
@@ -33,7 +35,7 @@ export const listingEditorial: Readonly<Partial<Record<string, ListingEditorial>
     bookingQuestion: "Can I do the planned work on this lift, and how do I get approval for welding, grinding or work that needs extra force?",
   },
   "dba-self-service-garage-bognor": {
-    overview: "DBA lets customers who are comfortable doing their own repairs book a bay with standard tools. It quotes hourly, half-day and full-day rates, which makes it possible to compare a short job with a longer booking before calling.",
+    overview: "DBA publishes rates for a self-service bay with standard tools: £40 for an hour, £130 for a half-day or £220 for a full day. Those are separate packages, not a per-hour conversion. Ask for the block times and the lift assigned to your booking.",
     bookingQuestion: "Does my chosen self-service slot include the ramp, and are the tools for my specific job available?",
   },
   "rent-a-ramp-northeast-stanley": {
@@ -85,7 +87,7 @@ export const listingEditorial: Readonly<Partial<Record<string, ListingEditorial>
     bookingQuestion: "Can you approve this vehicle and coating system in advance, and which materials or equipment are included in the day rate?",
   },
   "this-is-your-garage-culham": {
-    overview: "This Is Your Garage has seven Culham bays with a mix of two-post, four-post and scissor lifts. Hourly workshop hire carries a separate consumables fee per booking. The choice of lift is worth making before reserving time.",
+    overview: "This Is Your Garage publishes £36 per hour plus a £6 consumables fee per booking. On those published terms, one hour is £42 and two hours £78 before any specialist-equipment extras. An induction is required before using the workshop. Tell the team which vehicle and job you are booking for so it can advise on the bay.",
     bookingQuestion: "Which bay works for my vehicle and the access I need, and can I reserve shared tools for the same slot?",
   },
   "ramp2rent-chesham": {
@@ -97,7 +99,7 @@ export const listingEditorial: Readonly<Partial<Record<string, ListingEditorial>
     bookingQuestion: "Can you confirm the workshop entrance, the lift capacity and whether I can leave used oil on site?",
   },
   "car-ramp-hire-gravesend": {
-    overview: "This Essex Road listing is a self-service garage with a two-post lift. Its published profile describes workshop and air tools for customers. Check the rate and available equipment by phone before making the trip.",
+    overview: "A third-party profile describes a self-service bay with a two-post lift and air tools at Essex Road. We do not have a current operator-published rate or confirmation of availability. Speak to the garage before travelling; the profile alone does not confirm it is taking bookings today.",
     bookingQuestion: "Is the lift available for my vehicle, and are the air tools included in the session price?",
   },
   "auto-paint-supplies-rainford": {
@@ -125,7 +127,7 @@ export const listingEditorial: Readonly<Partial<Record<string, ListingEditorial>
     bookingQuestion: "Can I reserve the ramp and the diagnostic or specialist tools I need in the same booking, and what are the separate charges?",
   },
   "pit-start-garage-park-royal": {
-    overview: "Pit Start advertises hourly garage bays and four-post lift hire in Park Royal. Staff allocate space according to the job you describe and show you the equipment, so mention whether you need to raise the vehicle or just work under cover.",
+    overview: "Pit Start advertises hourly bay and four-post lift hire at 38 Standard Road in Park Royal. Staff ask what work you plan to do, assign a bay and show you the tools and lift as applicable. The operator does not state a hire price on its homepage. Call about self-service hire rather than using its repair appointment link.",
     bookingQuestion: "Can you reserve a four-post lift for my job, and what does the hourly price include?",
   },
 };
