@@ -425,9 +425,9 @@
     "last_verified": "2026-12-06",
     "restrictions": [
       "By appointment only",
-      "Late return fee of £10 per hour"
-    ],
-    "vehicle_capacity": "3-tonne lift capacity"
+      "Late return fee of £10 per hour",
+      "Confirm the ramp’s rated load and suitability for your vehicle with the operator before booking."
+    ]
   },
   {
     "id": "auto-barn-lovedean",
