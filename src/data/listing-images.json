@@ -122,5 +122,9 @@
   "mells-auto-repairs-frome": {
     "kind": "operator_photo",
     "url": "/images/listings/mells-auto-repairs-frome.webp"
+  },
+  "north-east-restoration-club-washington": {
+    "kind": "photo",
+    "url": "https://static.wixstatic.com/media/949820_72e223eedc204477a367d2979bdc90b4~mv2.png"
   }
 }

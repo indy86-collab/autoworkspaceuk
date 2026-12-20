@@ -2432,5 +2432,45 @@
     "vehicle_capacity": "4,000kg lift limit.",
     "source_url": "https://www.mellsautorepairs.com/",
     "last_verified": "2026-12-16"
+  },
+  {
+    "id": "north-east-restoration-club-washington",
+    "slug": "north-east-restoration-club-washington",
+    "name": "North East Restoration Club",
+    "publish_status": "live",
+    "verification_level": "first_party",
+    "primary_category": "self-service-garage",
+    "categories": [
+      "self-service-garage"
+    ],
+    "audience": [
+      "consumer"
+    ],
+    "address": {
+      "line1": "The Old Brickworks, Wilden Terrace, Pattinson South Industrial Estate",
+      "city": "Washington",
+      "region": "Tyne & Wear",
+      "postcode": "NE38 8QB",
+      "country": "GB"
+    },
+    "phone": null,
+    "email": "info@northeastrestorationclub.org.uk",
+    "website": "https://www.northeastrestorationclub.co.uk/contact",
+    "pricing": {
+      "summary": "£65 full annual membership, including a £10 administration fee. This is not a lift hire price. Ask the club about bay contributions."
+    },
+    "equipment": [
+      "Four-post lift",
+      "Machine shop",
+      "General workshop tools"
+    ],
+    "notes": "Members’ classic vehicle restoration workshop. The four-post lift is booked in the club’s ramp book, subject to availability. Temporary bays and the paint shed are arranged separately.",
+    "source_url": "https://www.northeastrestorationclub.co.uk/pricing-plans/training-plans",
+    "last_verified": "2026-12-20",
+    "restrictions": [
+      "Full membership required for workshop access. Not a public hourly ramp hire facility.",
+      "Lift bookings are subject to availability and limited to one day.",
+      "Applicants must be at least 16. Confirm induction and any equipment-specific requirements with the club."
+    ]
   }
 ]
