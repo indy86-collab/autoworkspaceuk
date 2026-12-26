@@ -15,6 +15,9 @@ export const STATIC_PUBLIC_PATHS = new Set([
   "/add-listing",
   "/report",
   "/claim-listing",
+  "/workspace-tools",
+  "/for-businesses",
+  "/partner-enquiry",
 ]);
 
 const FORM_ACTIONS = new Set(["/api/directory-request"]);

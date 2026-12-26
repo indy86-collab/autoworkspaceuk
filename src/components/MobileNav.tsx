@@ -66,8 +66,8 @@ export function MobileNav({ links }: { links: readonly NavLink[] }) {
                 </li>
               ))}
               <li>
-                <Link href="/add-listing" className="btn-primary mt-2 w-full">
-                  Add a Listing
+                <Link href="/for-businesses" className="btn-primary mt-2 w-full">
+                  For businesses
                 </Link>
               </li>
             </ul>

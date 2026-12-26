@@ -37,7 +37,6 @@ export const siteMetadata: Metadata = {
     description: siteConfig.description,
   },
   icons: { icon: "/icon.svg", apple: "/apple-icon" },
-  other: { "google-adsense-account": "ca-pub-9868896840591922" },
 };
 
 export const siteViewport: Viewport = {

@@ -10,7 +10,7 @@ import Link from "next/link";
 export const metadata: Metadata = buildMetadata({
   title: "Privacy",
   description:
-    "What AutoWorkspace UK collects from listing, report, and claim forms, why it is collected, and that submitted contact details are not published automatically.",
+    "What AutoWorkspace UK collects from listing, report, claim and commercial enquiry forms, why it is collected, and that submitted contact details are not published automatically.",
   path: "/privacy",
   index: true,
 });
@@ -53,26 +53,26 @@ export default function PrivacyPage() {
             <Link href="/claim-listing" className="font-semibold text-blue-700 hover:text-blue-800">
               claim or update a listing
             </Link>{" "}
-            forms may collect a name, email address, phone number, business details, a description of workspace or a requested correction, and a URL you provide as evidence.
+            forms, alongside our <Link href="/partner-enquiry" className="font-semibold text-blue-700 hover:text-blue-800">commercial enquiry form</Link>, may collect a name, email address, phone number, business details, a description of workspace or a requested correction, and a URL you provide as evidence.
           </p>
 
           <h2 className="pt-4 text-xl font-semibold text-navy">Why we collect it</h2>
           <p>
-            We collect that information so we can review a suggested listing, a correction, or a claim. {formProvider.name}{" "}
+            We collect that information so we can review a suggested listing, a correction, a claim, or a requested commercial partnership. We use commercial contact details to reply to that enquiry; submitting it does not subscribe you to marketing. {formProvider.name}{" "}
             processes the submission and forwards it to our review inbox.{" "}
             <a className="font-semibold text-blue-700 hover:underline" href={formProvider.privacyUrl}>
               {formProvider.name} privacy policy
             </a>
           </p>
           <p>
-            Submissions are reviewed by a person before anything is published. Submitted contact information is not automatically added to a listing or shown on the public site. A listing is updated only if we can verify the change against published evidence.
+            Submissions are reviewed by a person before anything is published. Submitted contact information is not automatically added to a listing or shown on the public site. A listing is updated only if we can verify the change against published evidence or direct operator confirmation.
           </p>
 
           <h2 className="pt-4 text-xl font-semibold text-navy">How long we keep submissions</h2>
           <p>
             {formspree ? "Formspree stores submissions in its dashboard. " : "FormSubmit says it retains submissions for 30 days. "}
             In our inbox, we keep submissions for as long as
-            needed to review them and, where relevant, to update or decline a listing.
+            needed to review them and, where relevant, to update or decline a listing or respond to a partnership request.
           </p>
 
           <h2 className="pt-4 text-xl font-semibold text-navy">Published directory information</h2>
@@ -95,22 +95,13 @@ export default function PrivacyPage() {
             .
           </p>
 
-          <h2 className="pt-4 text-xl font-semibold text-navy">Advertising and consent</h2>
+          <h2 className="pt-4 text-xl font-semibold text-navy">Postcode distance search</h2>
           <p>
-            Our directory and guide pages use Google AdSense. When the Google script loads, your browser sends
-            Google information such as your IP address and the page you&apos;re visiting. Google and its advertising
-            partners may use cookies or similar technologies for advertising and measurement, depending on your
-            choices. Read more about{" "}
-            <a className="font-semibold text-blue-700 hover:underline" href="https://policies.google.com/technologies/partner-sites?hl=en-GB">
-              how Google uses information from partner sites
-            </a>
-            .
+            If you use the nearest-workspace tool, the postcode you enter is sent through our server to Postcodes.io to obtain approximate coordinates. We do not store the visitor postcode in our application or send it to our analytics events. The lookup provider may process request information under its own practices. Facility postcode coordinates may be cached to reduce repeat requests.
           </p>
-          <p>
-            Visitors in the UK, the European Economic Area and Switzerland can give or decline consent, or manage
-            their choices in Google&apos;s consent message. To change or withdraw your consent, use Privacy and cookie
-            settings at the bottom of a directory page where the message is available.
-          </p>
+          <p>Distance search, comparison and estimate events contain only workspace type, counts, public facility identifiers or the rate period. Map links lead to OpenStreetMap, which has its own privacy practices.</p>
+          <h2 className="pt-4 text-xl font-semibold text-navy">Sponsored placements</h2>
+          <p>AutoWorkspace UK may offer clearly labelled paid commercial placements. Paying for promotion does not change verification checks or the order of organic postcode-distance results. We do not currently sell visitor contact details or share commercial enquiries with unrelated operators.</p>
           <p>
             Links from a listing go to the facility&apos;s website, or open a phone or email app on your device.
             Those sites and providers have their own privacy practices.

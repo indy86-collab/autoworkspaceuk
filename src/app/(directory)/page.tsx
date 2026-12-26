@@ -1,3 +1,4 @@
+import { SponsoredPlacement } from "@/components/SponsoredPlacement";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { GuideCardLink } from "@/components/content/GuideArticle";
 import { JsonLd } from "@/components/JsonLd";
@@ -19,6 +20,8 @@ import { ArrowRight, BadgeCheck, MapPin } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+
+export const revalidate = 600;
 
 const homeTitle = "DIY Garages, Ramp Hire & Car Lifts Near You | AutoWorkspace UK";
 
@@ -55,6 +58,11 @@ export default function HomePage() {
               Find a place to work on your vehicle. Compare hire prices, equipment and who can book.
             </p>
             <HeroSearch categories={categories} sources={locations} listings={addresses} />
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+              <Link href="/workspace-tools#nearest" className="section-link">Search by distance <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
+              <Link href="/workspace-tools#compare" className="section-link">Compare workspaces</Link>
+              <Link href="/workspace-tools#calculator" className="section-link">Estimate ramp hire cost</Link>
+            </div>
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-600">
               <span className="inline-flex items-center gap-2">
                 <BadgeCheck aria-hidden="true" className="h-4 w-4 text-accent" />
@@ -79,6 +87,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <div className="site-wrap"><SponsoredPlacement placement="home"/></div>
       <section className="site-wrap page-section" aria-labelledby="workspace-types">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h2 id="workspace-types" className="section-title">Browse by workspace type</h2>
@@ -103,7 +112,7 @@ export default function HomePage() {
       {featured.length > 0 ? <section className="border-y border-line bg-white">
         <div className="site-wrap page-section">
           <div className="flex flex-wrap items-end justify-between gap-3">
-            <h2 className="section-title">Featured workspaces</h2>
+            <h2 className="section-title">Directory highlights</h2>
             <Link href="/browse" className="section-link">Browse all workspaces <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
           </div>
           <div className="mt-5"><ListingGrid listings={featured} /></div>
@@ -150,6 +159,12 @@ export default function HomePage() {
             <Link href="/guides/cost-to-rent-a-vehicle-ramp" className="section-link">Ramp hire pricing study</Link>
             <Link href="/insights/uk-automotive-workspace-report" className="section-link">Read the report <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
           </div>
+        </div>
+      </section>
+      <section className="site-wrap pb-8">
+        <div className="card flex flex-wrap items-center justify-between gap-5 p-6">
+          <div><h2 className="section-title">Hire out automotive workspace?</h2><p className="mt-2 text-sm text-slate-600">Suggest a free listing, update your details or enquire about commercial promotion.</p></div>
+          <Link className="btn-primary" href="/for-businesses">For businesses</Link>
         </div>
       </section>
     </>

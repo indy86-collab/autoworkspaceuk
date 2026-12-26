@@ -47,6 +47,9 @@ export default function TermsPage() {
             </Link>
             . Reports and listing suggestions are reviewed manually before anything is published.
           </p>
+          <h2 className="pt-4 text-xl font-semibold text-navy">Calculations and promotional placements</h2>
+          <p>Distance results are approximate postcode-based straight-line distances, not driving routes. Rental estimates use recorded starting rates and any extra charges you enter; they do not establish a price or booking. Confirm all terms with the facility.</p>
+          <p>Paid placements, when available, are labelled sponsored and kept separate from organic results. Payment does not guarantee verification or editorial endorsement. A commercial enquiry is not a contract, payment or reservation; any fees, duration and placement terms must be agreed separately before a promotion runs.</p>
           <p>
             To the extent the law allows, {siteConfig.name} is not responsible for a booking you make, a repair you carry out, or an injury at a listed facility. Nothing on the site creates a contract between you and a listed business.
           </p>

@@ -109,7 +109,7 @@ Indexed:
 Not indexed:
 
 - `/browse`, including filter and query URLs (`noindex, follow`)
-- Add listing, claim listing, and report forms (`noindex`; also disallowed in robots.txt)
+- Add listing, claim listing, report and commercial enquiry forms (`noindex, follow`; crawlable so robots can see the directive)
 - Review, coming soon, and on-hold records
 - Empty categories
 - Town, city, and postcode pages (not generated)
@@ -119,7 +119,7 @@ Not indexed:
 
 Set `NEXT_PUBLIC_SITE_URL` before production. See `.env.example`. The default canonical host is `https://www.autoworkspace.uk`.
 
-The Add Listing, Report Incorrect Information and Claim/Update Listing forms validate submissions at `POST /api/directory-request`. Set `DIRECTORY_FORMSPREE_ID` to the ID from the Formspree form endpoint, and configure the notification recipient in Formspree. The server sends the validated submission using that endpoint. No API key or sender-domain setup is required.
+The Add Listing, Report Incorrect Information, Claim/Update Listing and Commercial Partnership Enquiry forms validate submissions at `POST /api/directory-request`. Set `DIRECTORY_FORMSPREE_ID` to the ID from the Formspree form endpoint, and configure the notification recipient in Formspree. The server sends the validated submission using that endpoint. No API key or sender-domain setup is required.
 
 If `DIRECTORY_FORMSPREE_ID` is unset, configure `DIRECTORY_FORMSUBMIT_ID` for browser delivery and `DIRECTORY_INBOX_EMAIL` for the FormSubmit server-side path. FormSubmit may block server-side delivery from Vercel. Verify inbox receipt with a fresh browser test on the production domain. In development without email settings, the route validates and logs a development-only submission.
 
@@ -170,3 +170,13 @@ npm start
 `/browse` accepts shareable filters such as `/browse?category=rent-a-ramp` and `/browse?location=liverpool`. Filtering runs against the JSON file. Listing suggestions, reports, and claim requests are emailed for manual review. They do not write to `listings.json`.
 
 For the monthly directory review, run `npm run report:maintenance -- --check-links`, open the source and booking links for flagged records, and check unresolved directory corrections in the review inbox. Verify redirected or blocked links in a browser. Update the checked date only after confirming the hire offer and contact route, and add substantive changes to the public workspace report. Record the source and reuse permission before restoring a facility photo.
+
+## Workspace tools and non-AdSense monetisation
+
+- `/workspace-tools` provides straight-line postcode distance search, comparison of up to three published facilities and indicative hire cost calculations based on recorded numeric rates. The visitor postcode is sent to Postcodes.io for a lookup, not put in a navigation URL or analytics event. Facility postcodes are batch-resolved and cached in memory for 24 hours. Locations with missing/unusable coordinates are reported separately. The tool deliberately does not infer driving time, exact entrances, availability, price packages, minimum booking periods, tax or unknown fees.
+- `/for-businesses` explains free qualifying listings, optional sponsored placements and the referral partnership pilot. `/partner-enquiry` collects business enquiries through the existing manually reviewed directory email delivery path. No fee, referral agreement, automatic lead forwarding, account or checkout is created.
+- Google AdSense serving code and authorisation file are removed in this release. No change is made to the AdSense account.
+- Approved paid campaigns may be configured manually in `src/data/sponsorships.json` after agreeing payment, scope and term with the operator. Each entry includes `listingSlug`, `placement` ("home" or the matching category slug), `startsOn`, and `endsOn` (inclusive UTC dates). Only live listings can be promoted and overlapping spots are rejected. Promotions are clearly labelled and separate from search and verification. Homepage/category pages use incremental regeneration every ten minutes; remove expired entries and redeploy promptly for immediate removal. The initial file is empty; no sponsorship has been sold.
+- Track `workspace_distance_search`, `workspace_compare`, `workspace_hire_estimate` and existing `listing_contact_click` events when the analytics plan supports them. No visitor postcode or enquiry contents are included in these events. Verify commercial form delivery with an authorised test in the configured hosting environment before advertising the service to operators.
+
+Suggested pilot (internal; public pricing by agreement): test a single category sponsorship and a single home placement with payment via a separately agreed invoice. Keep every qualifying basic listing free. Start referral pricing only once the operator, lead qualification, data permissions and fulfilment process are agreed. Do not promise bookings.

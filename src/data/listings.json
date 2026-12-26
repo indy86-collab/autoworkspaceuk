@@ -244,7 +244,7 @@
     "vehicle_capacity": "up to 4 tonnes",
     "notes": "First-party homepage now states SCA Rent-A-Ramp is CLOSED. Contact page still lists Unit 4D, Bramery Business Park, Alstone Lane, Cheltenham GL51 8HE. Keep off live until reopening is confirmed.",
     "source_url": "https://www.rent-a-ramp-cheltenham.co.uk/",
-    "last_verified": "2026-11-25"
+    "last_verified": "2026-12-26"
   },
   {
     "id": "the-car-bunker-newport",
@@ -1325,7 +1325,7 @@
     ],
     "notes": "The site collects prelaunch feedback and labels hire coming soon. Operating premises and launch timing are unconfirmed.",
     "source_url": "https://rampready.co.uk/",
-    "last_verified": "2026-11-25"
+    "last_verified": "2026-12-26"
   },
   {
     "id": "elev8-newport",
@@ -2183,7 +2183,7 @@
       "hourly_from_gbp": 30,
       "half_day_from_gbp": 90,
       "day_from_gbp": 140,
-      "summary": "£30 for the first hour, then £25/hour. £90 for 4 hours or £140 for 8 hours, for eligible cars and vans."
+      "summary": "£30 for 1 hour, £55 for 2 hours, £80 for 3 hours, £90 for 4 hours or £140 for 8 hours. Extra 30 minutes £12.50; waste disposal and storage cost extra."
     },
     "equipment": [
       "car ramp",
@@ -2199,7 +2199,7 @@
     ],
     "notes": "DIY car and van ramp hire with online booking. The garage confirms vehicle suitability and operates the lift. Waste disposal and storage can be arranged for an additional fee.",
     "source_url": "https://vdrauto.co.uk/ramp-rental-dundee/",
-    "last_verified": "2026-12-06"
+    "last_verified": "2026-12-26"
   },
   {
     "id": "auto-opulence-norwich",

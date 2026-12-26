@@ -2,6 +2,8 @@ import { getPublicCategories } from "@/lib/categories";
 import { sanitizeEmailSubject } from "@/lib/email-sanitize";
 import {
   AUDIENCE_CHOICES,
+  COMMERCIAL_INTERESTS,
+  type CommercialInterest,
   DIRECTORY_REQUEST_KINDS,
   REPORT_ISSUES,
   type AudienceChoice,
@@ -40,7 +42,7 @@ export const FIELD_LIMITS = {
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const URL_PATTERN = /^https?:\/\/\S+$/i;
-const RETURN_PATHS = new Set(["/add-listing", "/report", "/claim-listing"]);
+const RETURN_PATHS = new Set(["/add-listing", "/report", "/claim-listing", "/partner-enquiry"]);
 
 export const REPORT_ISSUE_LABELS: Record<ReportIssue, string> = {
   closed: "Business has closed",
@@ -234,6 +236,21 @@ export function parseDirectoryRequest(kind: string, input: Record<string, unknow
     };
   }
 
+  if (kind === "commercial_enquiry") {
+    const businessName = readLimited(input, "businessName", true, errors, "Business name");
+    const website = readOptionalUrl(input, "website", errors, "Business website");
+    const contactName = readLimited(input, "contactName", true, errors, "Contact name");
+    const contactEmail = readEmail(input, "contactEmail", true, errors, "Business email");
+    const phone = readLimited(input, "phone", false, errors, "Business phone");
+    const interest = readString(input, "interest");
+    if (!COMMERCIAL_INTERESTS.includes(interest as CommercialInterest)) errors.push("Choose a partnership type.");
+    const details = readLimited(input, "details", true, errors, "Enquiry");
+    const contactConsent = isChecked(input, "contactConsent");
+    if (!contactConsent) errors.push("Confirm we can contact you about this enquiry.");
+    if (errors.length > 0) return { ok: false, errors };
+    return { ok: true, request: { kind, businessName, website, contactName, contactEmail, phone, interest: interest as CommercialInterest, details, contactConsent } };
+  }
+
   const listingId = readLimited(input, "listingId", false, errors, "Listing ID");
   const listingName = readLimited(input, "listingName", false, errors, "Listing name");
   const listingUrl = readOptionalUrl(input, "listingUrl", errors, "Listing URL");
@@ -311,6 +328,8 @@ export function requestEmailSubject(request: DirectoryRequest): string {
         return `[AutoWorkspace UK] Listing suggestion: ${request.businessName}`;
       case "listing_report":
         return `[AutoWorkspace UK] Report: ${REPORT_ISSUE_LABELS[request.issue]}${request.listingName ? ` — ${request.listingName}` : ""}`;
+      case "commercial_enquiry":
+        return `[AutoWorkspace UK] Commercial enquiry: ${request.businessName}`;
       case "listing_claim":
         return `[AutoWorkspace UK] Claim or update: ${request.listingName || request.name}`;
     }
@@ -366,6 +385,18 @@ export function requestEmailText(request: DirectoryRequest): string {
         "",
         `Source URL: ${request.sourceUrl || "—"}`,
         `Reporter email: ${request.reporterEmail || "—"}`,
+      );
+      break;
+    case "commercial_enquiry":
+      lines.push(
+        "Type: commercial enquiry (no payment or placement agreed)",
+        `Business: ${request.businessName}`,
+        `Website: ${request.website || "—"}`,
+        `Contact: ${request.contactName}`,
+        `Business email: ${request.contactEmail}`,
+        `Phone: ${request.phone || "—"}`,
+        `Interest: ${request.interest}`,
+        "", "Details:", request.details, "", "Permission to contact about this enquiry: yes",
       );
       break;
     case "listing_claim":

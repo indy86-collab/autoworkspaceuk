@@ -66,7 +66,7 @@ export interface Listing {
   vehicle_capacity?: string;
 }
 
-export const DIRECTORY_REQUEST_KINDS = ["listing_suggestion", "listing_report", "listing_claim"] as const;
+export const DIRECTORY_REQUEST_KINDS = ["listing_suggestion", "listing_report", "listing_claim", "commercial_enquiry"] as const;
 
 export type DirectoryRequestKind = (typeof DIRECTORY_REQUEST_KINDS)[number];
 
@@ -129,7 +129,20 @@ export interface ListingClaimRequest {
   ownershipEvidence: string;
 }
 
-export type DirectoryRequest = ListingSuggestionRequest | ListingReportRequest | ListingClaimRequest;
+export const COMMERCIAL_INTERESTS = ["sponsored_listing", "category_sponsorship", "referral_partnership", "other"] as const;
+export type CommercialInterest = (typeof COMMERCIAL_INTERESTS)[number];
+export interface CommercialEnquiryRequest {
+  kind: "commercial_enquiry";
+  businessName: string;
+  website: string;
+  contactName: string;
+  contactEmail: string;
+  phone: string;
+  interest: CommercialInterest;
+  details: string;
+  contactConsent: boolean;
+}
+export type DirectoryRequest = ListingSuggestionRequest | ListingReportRequest | ListingClaimRequest | CommercialEnquiryRequest;
 
 /** @deprecated Use ListingSuggestionRequest. Kept so older imports still type-check. */
 export type ListingSubmission = Omit<ListingSuggestionRequest, "kind" | "city" | "contactEmail" | "audience" | "evidenceUrl" | "notes" | "hireConfirmation"> & {
