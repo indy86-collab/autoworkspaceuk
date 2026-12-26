@@ -3,8 +3,9 @@ import { MobileNav, type NavLink } from "@/components/MobileNav";
 import Link from "next/link";
 
 const links: readonly NavLink[] = [
-  { href: "/browse", label: "Browse workspaces" },
-  { href: "/categories", label: "Workspace types" },
+  { href: "/browse", label: "Browse" },
+  { href: "/workspace-tools", label: "Find & compare" },
+  { href: "/categories", label: "Types" },
   { href: "/guides", label: "Guides" },
   { href: "/insights", label: "Insights" },
 ];
@@ -26,8 +27,8 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <Link href="/add-listing" className="btn-secondary hidden lg:inline-flex">
-            Add a Listing
+          <Link href="/for-businesses" className="btn-secondary hidden lg:inline-flex">
+            For businesses
           </Link>
           <MobileNav links={links} />
         </div>

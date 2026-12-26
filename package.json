@@ -4,11 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "tsx scripts/verify-publishing.ts && next build",
+    "build": "npm run verify && next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "verify": "tsx scripts/verify-publishing.ts",
+    "verify": "node --import tsx scripts/verify-publishing.ts && node --import tsx scripts/verify-workspace-tools.ts",
     "audit:data": "tsx scripts/audit-listings.ts",
     "audit:links": "tsx scripts/audit-links.ts",
     "check:env": "tsx scripts/check-env.ts",

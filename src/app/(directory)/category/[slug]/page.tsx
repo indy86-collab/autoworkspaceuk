@@ -1,3 +1,4 @@
+import { SponsoredPlacement } from "@/components/SponsoredPlacement";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { JsonLd } from "@/components/JsonLd";
@@ -15,6 +16,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 export const dynamicParams = false;
+export const revalidate = 600;
 
 export function generateStaticParams() {
   return populatedCategoryParams();
@@ -105,6 +107,8 @@ export default async function CategoryPage(props: PageProps<"/category/[slug]">)
           </Link>
         ) : null}
       </nav>
+      <div className="mt-5 flex flex-wrap gap-2"><Link href="/workspace-tools#nearest" className="btn-secondary">Find nearest workspace</Link><Link href="/workspace-tools#compare" className="btn-secondary">Compare selected workspaces</Link><Link href="/workspace-tools#calculator" className="btn-secondary">Estimate ramp hire cost</Link></div>
+      <SponsoredPlacement placement={category.slug}/>
       <CategoryComparison slug={category.slug} listings={listings} />
       <div id="workspace-listings" className="mt-8 scroll-mt-24">
         <ListingGrid listings={listings} />

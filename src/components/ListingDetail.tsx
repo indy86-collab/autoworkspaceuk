@@ -1,3 +1,4 @@
+import { activeListingNotice } from "@/lib/listing-notices";
 import { operatorConfirmation } from "@/lib/verification";
 import { ListingContactLink } from "@/components/ListingContactLink";
 import { CategoryIcon } from "@/components/CategoryIcon";
@@ -31,6 +32,7 @@ import Link from "next/link";
 import listingImages from "@/data/listing-images.json";
 
 export function ListingDetail({ listing }: { listing: Listing }) {
+  const notice = activeListingNotice(listing.slug);
   const category = publicCategoryOf(listing.primary_category);
   const nearby = getNearbyAlternatives(listing, 3);
   const guide = getGuideForListing(listing);
@@ -88,6 +90,8 @@ export function ListingDetail({ listing }: { listing: Listing }) {
           </figure>
         ) : null}
       </header>
+
+      {notice && <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm font-semibold text-amber-900">{notice}</p>}
 
       <div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,22rem)] lg:gap-7">
         <ListingContactPanel listing={listing} />
@@ -199,6 +203,7 @@ export function ListingDetail({ listing }: { listing: Listing }) {
               <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold text-blue-700">
                 <Link href={`/report?listing=${listing.slug}`} className="hover:underline">Report incorrect information</Link>
                 <Link href={`/claim-listing?listing=${listing.slug}`} className="hover:underline">Claim or update this listing</Link>
+                <Link href="/for-businesses" className="hover:underline">Promote your workspace</Link>
               </div>
             </section>
           </div>

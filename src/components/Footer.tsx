@@ -5,11 +5,14 @@ import Link from "next/link";
 const exploreLinks = [
   { href: "/browse", label: "Browse" },
   { href: "/categories", label: "Categories" },
+  { href: "/workspace-tools", label: "Find & compare" },
   { href: "/guides", label: "Guides" },
   { href: "/insights", label: "Insights" },
 ];
 
 const businessLinks = [
+  { href: "/for-businesses", label: "Commercial opportunities" },
+  { href: "/partner-enquiry", label: "Partnership enquiry" },
   { href: "/add-listing", label: "Add a Listing" },
   { href: "/report", label: "Report incorrect information" },
 ];

@@ -3,6 +3,9 @@ import path from "node:path";
 import { generateStaticParams as categoryParams } from "../src/app/(directory)/category/[slug]/page";
 import { generateStaticParams as listingParams } from "../src/app/(directory)/listing/[slug]/page";
 import sitemap from "../src/app/sitemap";
+import { metadata as toolsMetadata } from "../src/app/(directory)/workspace-tools/page";
+import { metadata as businessMetadata } from "../src/app/(directory)/for-businesses/page";
+import { metadata as partnerMetadata } from "../src/app/(utility)/partner-enquiry/page";
 import { getCategoryEditorial } from "../src/content/category-editorial";
 import { guidePlainText } from "../src/content/guides/blocks";
 import { getCategory } from "../src/lib/categories";
@@ -362,9 +365,9 @@ const robotsRule = Array.isArray(robotsConfig.rules) ? robotsConfig.rules[0] : r
 const robotsDisallow = robotsRule?.disallow ?? [];
 const disallowList = Array.isArray(robotsDisallow) ? robotsDisallow : [robotsDisallow];
 assert(disallowList.includes("/api/"), "robots.txt does not disallow /api/");
-assert(disallowList.includes("/add-listing"), "robots.txt does not disallow add-listing");
-assert(disallowList.includes("/claim-listing"), "robots.txt does not disallow claim-listing");
-assert(disallowList.includes("/report"), "robots.txt does not disallow the report form");
+for (const route of ["/add-listing", "/claim-listing", "/report", "/partner-enquiry"]) {
+  assert(!disallowList.includes(route), `robots.txt prevents Google from seeing noindex on ${route}`);
+}
 
 assertMetadata(homeMetadata, { path: "/", index: true, label: "homepage" });
 assertMetadata(browseMetadata, { path: "/browse", index: false, label: "browse" });
@@ -378,6 +381,12 @@ assertMetadata(termsMetadata, { path: "/terms", index: true, label: "terms" });
 assertMetadata(addListingMetadata, { path: "/add-listing", index: false, label: "add-listing" });
 assertMetadata(reportFormMetadata, { path: "/report", index: false, label: "report form" });
 assertMetadata(claimMetadata, { path: "/claim-listing", index: false, label: "claim-listing" });
+assertMetadata(toolsMetadata, { path: "/workspace-tools", index: true, label: "workspace tools" });
+assertMetadata(businessMetadata, { path: "/for-businesses", index: true, label: "for businesses" });
+assertMetadata(partnerMetadata, { path: "/partner-enquiry", index: false, label: "commercial enquiry form" });
+assert(urls.some(url => url.endsWith("/workspace-tools")), "Sitemap missing workspace tools");
+assert(urls.some(url => url.endsWith("/for-businesses")), "Sitemap missing business opportunities");
+assert(!urls.some(url => url.endsWith("/partner-enquiry")), "Sitemap includes commercial enquiry form");
 
 for (const error of validateWebsiteJsonLd(websiteJsonLd())) {
   assert(false, error);
@@ -419,6 +428,9 @@ const knownPaths = new Set([
   "/add-listing",
   "/report",
   "/claim-listing",
+  "/workspace-tools",
+  "/for-businesses",
+  "/partner-enquiry",
 ]);
 const bannedGuideClaims =
   /national average|average uk|uk average|we inspected|we visited|physically inspected|comprehensive coverage|testimonial/i;

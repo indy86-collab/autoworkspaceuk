@@ -40,12 +40,13 @@ export async function submitDirectoryRequest(input: {
     };
   }
 
+  const message = parsed.request.kind === "commercial_enquiry" ? "Thanks — we’ll review your partnership enquiry. No payment or placement has been agreed." : RECEIVED_MESSAGE;
   const spam = await evaluateSpamProtection(input.spam);
   if (spam !== "ok") {
     return {
       ok: true,
       status: "spam",
-      message: RECEIVED_MESSAGE,
+      message,
     };
   }
 
@@ -62,7 +63,7 @@ export async function submitDirectoryRequest(input: {
         ok: true,
         status: "received",
         developmentOnly: true,
-        message: RECEIVED_MESSAGE,
+        message,
       };
     }
 
@@ -96,7 +97,7 @@ export async function submitDirectoryRequest(input: {
   return {
     ok: true,
     status: "received",
-    message: RECEIVED_MESSAGE,
+    message,
   };
 }
 
