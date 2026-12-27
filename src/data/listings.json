@@ -833,19 +833,22 @@
     "email": "thedreammachineworkshop@hotmail.com",
     "website": "https://www.the-dream-machine-workshop.com/book-here",
     "pricing": {
-      "hourly_from_gbp": 25,
-      "summary": "Tier 1 workshop: £25 for one hour; longer tier bookings have different rates. Paint booth: £125/4 hours or £250/8 hours. Higher workshop tiers vary by equipment and skills."
+      "summary": "Temporarily closed; no reopening date published. Advertised rates when open: general Tier 1 workshop £25/hour; paint booth £125/4 hours or £250/8 hours. Different workshop tiers and longer sessions have separate rates."
     },
     "equipment": [
-      "7.1m x 4.5m x 4m paint booth",
+      "full-size paint booth (confirm usable dimensions)",
       "professional extraction and filtration",
       "air compressor",
-      "paint guns/PPE optional",
+      "customer-supplied paint materials and PPE",
       "bookable workshop time"
     ],
-    "notes": "Full-size booth suitable for vehicles including high-top campers; broader workshop/equipment hire also offered.",
+    "notes": "The operator reports a temporary closure with no published reopening date. When open, general workshop time and paint-booth hire are separate bookings. Confirm booth dimensions and vehicle fit before booking.",
     "source_url": "https://www.the-dream-machine-workshop.com/book-here",
-    "last_verified": "2026-12-06"
+    "last_verified": "2026-12-27",
+    "restrictions": [
+      "Temporarily closed according to the operator; confirm reopening before booking or travelling",
+      "Paint-booth hirers supply their own paint materials and PPE"
+    ]
   },
   {
     "id": "sr-nicholls-swinton",

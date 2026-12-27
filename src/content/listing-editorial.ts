@@ -71,8 +71,8 @@ export const listingEditorial: Readonly<Partial<Record<string, ListingEditorial>
     bookingQuestion: "Do I need to book preparation time separately, and which spray equipment and protective kit are required for my session?",
   },
   "dream-machine-workshop-bidford": {
-    overview: "The Dream Machine lists workshop time and paint-booth hire as separate bookings. The full-size booth can take tall vehicles such as high-top campers, subject to fit. Workshop tiers vary with the equipment and skills needed.",
-    bookingQuestion: "Will the vehicle fit through the booth entrance, and should I book separate workshop time for preparation?",
+    overview: "The operator reports a temporary closure with no reopening date published. When open, general workshop time and paint-booth hire are separate bookings. Workshop tiers vary with the equipment and skills needed.",
+    bookingQuestion: "Has the workshop reopened, will the vehicle fit the booth, and do I need separate preparation time?",
   },
   "sr-nicholls-swinton": {
     overview: "S&R Nicholls offers customers access to a SprayBake booth in Swinton for their own paint work. It advertises extraction and a baking facility, with rates and session lengths agreed directly with the operator.",
