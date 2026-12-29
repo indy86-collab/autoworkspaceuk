@@ -1,3 +1,6 @@
+import { ComparisonTray } from "@/components/ComparisonControls";
+import { getIndexableDiscoveryAreas } from "@/lib/listings";
+import { listingInArea } from "@/lib/areas";
 import { SponsoredPlacement } from "@/components/SponsoredPlacement";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CategoryIcon } from "@/components/CategoryIcon";
@@ -58,6 +61,7 @@ export default async function CategoryPage(props: PageProps<"/category/[slug]">)
   });
   const faqs = [...category.faqs, ...(editorial?.extraFaqs ?? [])];
   const browsePath = `/browse?category=${category.slug}`;
+  const areas = getIndexableDiscoveryAreas().map(({ area }) => ({ area, count: listings.filter(l => listingInArea(l, area)).length })).filter(a => a.count > 0);
   const pricedCount = listings.filter((listing) => hasPublishedPrice(listing.pricing)).length;
   const consumerCount = listings.filter((listing) => listing.audience.includes("consumer")).length;
 
@@ -107,9 +111,11 @@ export default async function CategoryPage(props: PageProps<"/category/[slug]">)
           </Link>
         ) : null}
       </nav>
-      <div className="mt-5 flex flex-wrap gap-2"><Link href="/workspace-tools#nearest" className="btn-secondary">Find nearest workspace</Link><Link href="/workspace-tools#compare" className="btn-secondary">Compare selected workspaces</Link><Link href="/workspace-tools#calculator" className="btn-secondary">Estimate ramp hire cost</Link></div>
+      <div className="mt-5 flex flex-wrap gap-2"><Link href={`${browsePath}&nearby=1`} className="btn-secondary">Find nearest workspace</Link><Link href="/workspace-tools#compare" className="btn-secondary">Compare selected workspaces</Link><Link href="/workspace-tools#calculator" className="btn-secondary">Estimate ramp hire cost</Link></div>
       <SponsoredPlacement placement={category.slug}/>
       <CategoryComparison slug={category.slug} listings={listings} />
+      <ComparisonTray />
+      {areas.length > 0 && <nav className="mt-6" aria-label="Regional workshop directories"><h2 className="text-lg font-bold">Explore by region</h2><div className="mt-3 flex flex-wrap gap-2">{areas.map(({ area, count }) => <Link className="btn-secondary" key={area.id} href={`/region/${area.id}`}>{area.name} ({count})</Link>)}</div></nav>}
       <div id="workspace-listings" className="mt-8 scroll-mt-24">
         <ListingGrid listings={listings} />
       </div>

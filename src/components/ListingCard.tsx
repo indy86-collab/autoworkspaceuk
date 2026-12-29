@@ -1,3 +1,5 @@
+import { ComparisonButton } from "@/components/ComparisonControls";
+import { activeListingNotice } from "@/lib/listing-notices";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { VerificationBadge } from "@/components/VerificationBadge";
 import listingImages from "@/data/listing-images.json";
@@ -16,6 +18,7 @@ export function ListingCard({ listing, layout = "grid" }: { listing: Listing; la
   const features = compactFeatures(listing.equipment, 3);
   const price = cardPriceLabel(listing.pricing);
   const imageUrl = listingImages[listing.slug as keyof typeof listingImages];
+  const notice = activeListingNotice(listing.slug);
   const isResult = layout === "results";
 
   return (
@@ -51,13 +54,15 @@ export function ListingCard({ listing, layout = "grid" }: { listing: Listing; la
             {features.map((item) => <li key={item} className="chip">{item}</li>)}
           </ul>
         ) : null}
+        {notice && <p className="mt-3 rounded-md bg-amber-50 p-2 text-xs font-medium text-amber-900">{notice}</p>}
         <div className="mt-auto pt-4">
-          <div className="flex items-center justify-between gap-3 border-t border-line pt-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
             <div className="min-w-0">
               <p className="line-clamp-2 text-sm font-bold text-navy">{price ?? "Contact for pricing"}</p>
               <p className="mt-0.5 text-xs text-slate-600">{audience.map(audienceLabel).join(" · ")} · Checked {formatVerifiedDate(listing.last_verified)}</p>
             </div>
-            <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-blue-50 text-accent group-hover:bg-accent group-hover:text-white">
+            <ComparisonButton slug={listing.slug} name={listing.name} />
+            <span aria-hidden="true" className="hidden h-9 w-9 shrink-0 place-items-center sm:grid rounded-full bg-blue-50 text-accent group-hover:bg-accent group-hover:text-white">
               <ArrowRight className="h-4 w-4" />
             </span>
           </div>

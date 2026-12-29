@@ -1,5 +1,5 @@
 import { getPublishedGuides } from "@/lib/guides";
-import { getLiveListings, getPopulatedCategories } from "@/lib/listings";
+import { getLiveListings, getPopulatedCategories, getIndexableDiscoveryAreas } from "@/lib/listings";
 import { absoluteUrl } from "@/lib/site";
 import type { MetadataRoute } from "next";
 
@@ -32,5 +32,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(`${listing.last_verified}T00:00:00Z`),
   }));
 
-  return [...staticPages, ...guidePages, ...categoryPages, ...listingPages];
+  const regionPages = getIndexableDiscoveryAreas().map(({ area }) => ({ url: absoluteUrl(`/region/${area.id}`) }));
+  return [...staticPages, ...guidePages, ...categoryPages, ...regionPages, ...listingPages];
 }

@@ -1,5 +1,6 @@
 import { activeListingNotice } from "@/lib/listing-notices";
 import { operatorConfirmation } from "@/lib/verification";
+import { ComparisonButton } from "@/components/ComparisonControls";
 import { ListingContactLink } from "@/components/ListingContactLink";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -161,6 +162,7 @@ export function ListingDetail({ listing }: { listing: Listing }) {
                   </span>
                 ))}
               </address>
+              {listing.address.postcode && <a className="btn-secondary mt-3" href={`https://www.openstreetmap.org/search?query=${encodeURIComponent(listing.address.postcode + ", UK")}`} target="_blank" rel="noopener noreferrer">View postcode on map</a>}
               <p className="mt-3 text-sm text-slate-600">
                 Only the address details on record are shown. Confirm the premises with the facility before travelling.
               </p>
@@ -274,6 +276,8 @@ function ListingContactPanel({ listing }: { listing: Listing }) {
             <span className="truncate">{listing.email}</span>
           </ListingContactLink>
         ) : null}
+        <ComparisonButton slug={listing.slug} name={listing.name} />
+        <Link className="section-link mt-2" href="/workspace-tools#compare">View comparison</Link>
       </div>
     </aside>
   );

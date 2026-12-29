@@ -14,8 +14,7 @@ export default function GlobalNotFound() {
       <div className="site-wrap py-16">
         <h1 className="text-3xl font-semibold text-navy">Page not found</h1>
         <p className="mt-3 max-w-xl leading-7 text-slate-700">
-          That address is not in AutoWorkspace UK. Listing and category pages only exist for published
-          workspaces. Unpublished records, empty categories, and unknown slugs do not have their own URLs.
+          This page may have moved, or a workspace may no longer be published. Search for another verified facility by postcode, workspace type or town.
         </p>
         <ErrorRecoveryLinks />
       </div>

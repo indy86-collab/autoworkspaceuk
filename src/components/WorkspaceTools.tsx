@@ -1,9 +1,11 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import { track } from "@vercel/analytics";
 import Link from "next/link";
-import { estimateHire, normalisePostcode, type HirePeriod, type NearbyResponse } from "@/lib/workspace-tools";
+import { estimateHire, type HirePeriod } from "@/lib/workspace-tools";
+import { NearbyFinder } from "@/components/NearbyFinder";
+import { useComparison, setComparison } from "@/lib/comparison";
 import type { ToolListing } from "@/lib/workspace-tool-data";
 
 const gbp = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" });
@@ -11,54 +13,24 @@ const date = (value: string) => new Intl.DateTimeFormat("en-GB", { timeZone: "UT
 const section = "card p-5 sm:p-7 scroll-mt-24";
 
 export function WorkspaceTools({ listings, categories }: { listings: ToolListing[]; categories: { slug: string; name: string }[] }) {
-  const [postcode, setPostcode] = useState("");
-  const [category, setCategory] = useState("");
-  const [radius, setRadius] = useState("50");
-  const [nearby, setNearby] = useState<NearbyResponse | null>(null);
-  const [error, setError] = useState("");
-  const [pending, setPending] = useState(false);
-  const [selected, setSelected] = useState<string[]>([]);
+  const selected = useComparison();
   const [pick, setPick] = useState("");
   const [hireSlug, setHireSlug] = useState("");
   const [period, setPeriod] = useState<HirePeriod | "">("");
   const [quantity, setQuantity] = useState("1");
   const [extra, setExtra] = useState("0");
   const [estimateShown, setEstimateShown] = useState(false);
-  const eligible = (listing: ToolListing) => !category || listing.categories.includes(category);
   const bySlug = new Map(listings.map(listing => [listing.slug, listing]));
-  const matches = nearby?.results.flatMap(result => {
-    const listing = bySlug.get(result.slug);
-    return listing && eligible(listing) ? [{ ...result, listing }] : [];
-  }) ?? [];
-  const visible = matches.filter(result => radius === "all" || result.miles <= Number(radius));
-  const withoutDistance = nearby?.unlocated.flatMap(slug => { const row = bySlug.get(slug); return row && eligible(row) ? [row] : []; }) ?? [];
   const comparison = selected.flatMap(slug => bySlug.get(slug) ? [bySlug.get(slug)!] : []);
   const hireListings = listings.filter(listing => listing.categories.some(c => ["rent-a-ramp", "vehicle-lift-hire", "self-service-garage", "garage-bay-hire"].includes(c)) && listing.options.length > 0);
   const hireListing = hireListings.find(listing => listing.slug === hireSlug);
   const option = hireListing?.options.find(item => item.period === period);
   const estimate = option && quantity.trim() && extra.trim() ? estimateHire(option, Number(quantity), Number(extra)) : null;
 
-  async function search(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (pending) return;
-    const code = normalisePostcode(postcode);
-    setNearby(null); setError("");
-    if (!code) { setError("Enter a full UK postcode, for example SW1A 1AA."); return; }
-    setPending(true);
-    try {
-      const res = await fetch("/api/nearby", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ postcode: code }), signal: AbortSignal.timeout(15000) });
-      const data = await res.json();
-      if (!res.ok) { setError(typeof data.error === "string" ? data.error : "Search unavailable."); return; }
-      setNearby(data);
-      track("workspace_distance_search", { category: category || "all", available_results: data.results.length });
-    } catch { setError("Distance search is temporarily unavailable. Try browsing by town or region."); }
-    finally { setPending(false); }
-  }
-
   function add(slug: string) {
     if (selected.length >= 3 || !bySlug.has(slug) || selected.includes(slug)) return;
     const next = [...selected, slug];
-    setSelected(next);
+    setComparison(next);
     if (next.length >= 2) track("workspace_compare", { facility_count: next.length });
   }
 
@@ -81,30 +53,7 @@ export function WorkspaceTools({ listings, categories }: { listings: ToolListing
   ];
 
   return <div className="mt-8 space-y-8">
-    <section id="nearest" className={section} aria-labelledby="nearest-title">
-      <h2 id="nearest-title" className="section-title">Nearest workspace by postcode</h2>
-      <p className="mt-2 text-sm leading-6 text-slate-600">Find the shortest straight-line distance among listed facilities with usable postcode coordinates. Your postcode is sent to Postcodes.io only for lookup.</p>
-      <form className="mt-5 grid gap-4 sm:grid-cols-3" onSubmit={search}>
-        <div><label className="text-sm font-semibold" htmlFor="postcode">Full UK postcode</label><input id="postcode" className="field" placeholder="SW1A 1AA" value={postcode} onChange={event => {setPostcode(event.target.value); setNearby(null); setError("");}} maxLength={12} autoComplete="postal-code" required disabled={pending}/></div>
-        <div><label className="text-sm font-semibold" htmlFor="category">Workspace type</label><select id="category" className="field" value={category} onChange={event => setCategory(event.target.value)}><option value="">All types</option>{categories.map(c => <option key={c.slug} value={c.slug}>{c.name}</option>)}</select></div>
-        <div><label className="text-sm font-semibold" htmlFor="radius">Distance radius</label><select id="radius" className="field" value={radius} onChange={e => setRadius(e.target.value)}>{[10, 25, 50, 100, 200].map(miles => <option key={miles} value={miles}>{miles} miles</option>)}<option value="all">Any distance</option></select></div>
-        <div className="sm:col-span-3 flex flex-wrap gap-3"><button className="btn-primary" disabled={pending} type="submit">{pending ? "Finding workspaces…" : "Find nearest workspace"}</button><Link href="/browse" className="btn-secondary">Browse by town</Link></div>
-      </form>
-      {error && <p className="mt-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm" role="alert">{error}</p>}
-      {nearby && <div className="mt-5">
-        <p className="font-semibold" role="status">{visible.length} matching {visible.length === 1 ? "workspace" : "workspaces"} within your selected distance.</p>
-        {!visible.length && matches.length > 0 && <div className="mt-3 rounded-lg bg-slate-50 p-4"><p>Closest recorded match: {matches[0].listing.name}, {matches[0].miles.toFixed(1)} miles away.</p><button className="btn-secondary mt-3" onClick={() => setRadius("all")}>Show all distances</button></div>}
-        {!matches.length && <p className="mt-3 text-sm text-slate-600">No coordinate-matched facilities are recorded for this workspace type. Try another type or browse the directory.</p>}
-        <ul className="mt-3 divide-y divide-line">
-          {visible.map(result => <li key={result.slug} className="flex flex-wrap items-center justify-between gap-3 py-4"><div>
-            <Link className="font-bold text-blue-700 hover:underline" href={"/listing/" + result.slug}>{result.listing.name}</Link><p className="text-sm text-slate-600">{result.listing.place} · {result.listing.price}</p>
-            <p className="mt-1 font-semibold text-accent">{result.miles.toFixed(1)} miles straight-line</p>{result.listing.notice && <p className="mt-1 text-sm text-amber-900">{result.listing.notice}</p>}
-          </div><div className="flex flex-wrap gap-2"><a href={`https://www.openstreetmap.org/?mlat=${result.latitude}&mlon=${result.longitude}#map=15/${result.latitude}/${result.longitude}`} rel="noopener noreferrer" target="_blank" className="btn-secondary">View map</a><button className="btn-secondary" disabled={selected.includes(result.slug) || selected.length >= 3} onClick={() => add(result.slug)}>{selected.includes(result.slug) ? "Selected" : "Add to comparison"}</button></div></li>)}
-        </ul>
-        {withoutDistance.length > 0 && <details className="mt-4"><summary className="cursor-pointer text-sm font-semibold">{withoutDistance.length} matching facilities without distance coordinates</summary><ul className="mt-2 space-y-2 text-sm">{withoutDistance.map(l => <li key={l.slug}><Link className="text-blue-700 underline" href={"/listing/" + l.slug}>{l.name}</Link> — {l.place}</li>)}</ul></details>}
-        <p className="mt-4 text-sm text-slate-600">Actual driving distance and access routes vary. Confirm the workshop address before travelling. Map links show postcode coordinates, not the exact workshop entrance.</p>
-      </div>}
-    </section>
+    <NearbyFinder listings={listings} categories={categories} showShortlist={false} />
     <section id="compare" className={section} aria-labelledby="compare-title">
       <h2 id="compare-title" className="section-title">Compare up to three workspaces</h2>
       <p className="mt-2 text-sm leading-6 text-slate-600">Compare actual recorded prices and terms side by side. No facility is ranked by payment.</p>
@@ -112,7 +61,7 @@ export function WorkspaceTools({ listings, categories }: { listings: ToolListing
         <div className="min-w-0 flex-1"><label htmlFor="compare-pick" className="text-sm font-semibold">Choose a workspace</label><select id="compare-pick" className="field" value={pick} onChange={e => setPick(e.target.value)}><option value="">Select a facility</option>{listings.map(l => <option key={l.slug} value={l.slug} disabled={selected.includes(l.slug)}>{l.name} — {l.place}</option>)}</select></div>
         <button className="btn-primary" disabled={!pick || selected.includes(pick) || selected.length >= 3} onClick={() => { add(pick); setPick(""); }}>Add workspace</button>
       </div>
-      {selected.length > 0 && <div className="mt-4 flex flex-wrap gap-2">{comparison.map(l => <button className="btn-secondary" key={l.slug} onClick={() => setSelected(current => current.filter(slug => slug !== l.slug))} aria-label={"Remove " + l.name}>{l.name} ×</button>)}<button className="text-sm font-semibold text-blue-700" onClick={() => setSelected([])}>Clear comparison</button></div>}
+      {selected.length > 0 && <div className="mt-4 flex flex-wrap gap-2">{comparison.map(l => <button className="btn-secondary" key={l.slug} onClick={() => setComparison(selected.filter(slug => slug !== l.slug))} aria-label={"Remove " + l.name}>{l.name} ×</button>)}<button className="text-sm font-semibold text-blue-700" onClick={() => setComparison([])}>Clear comparison</button></div>}
       <p className="mt-3 text-sm text-slate-600" role="status">{comparison.length} of 3 selected. {comparison.length < 2 ? "Select at least two to compare." : ""}</p>
       {comparison.length > 0 && <div className="mt-4 overflow-x-auto rounded-lg border border-line" tabIndex={0} aria-label="Workspace comparison table"><table className="w-full min-w-[540px] border-collapse text-sm"><thead className="bg-slate-50"><tr><th scope="col" className="p-3 text-left">Detail</th>{comparison.map(l => <th key={l.slug} scope="col" className="p-3 text-left"><Link className="text-blue-700 hover:underline" href={"/listing/" + l.slug}>{l.name}</Link></th>)}</tr></thead><tbody>{rows.map(row => <tr className="border-t border-line align-top" key={row.label}><th scope="row" className="p-3 text-left font-semibold">{row.label}</th>{comparison.map(l => <td key={l.slug} className="p-3 leading-6">{row.render(l)}</td>)}</tr>)}<tr className="border-t border-line"><th scope="row" className="p-3 text-left">Next step</th>{comparison.map(l => <td key={l.slug} className="p-3"><Link className="section-link" href={"/listing/" + l.slug}>Booking details</Link></td>)}</tr></tbody></table></div>}
     </section>

@@ -10,10 +10,11 @@ export function EmptyResults({ suggestions = [] }: { suggestions?: readonly List
         Try a broader location or choose another workspace type.
       </p>
       <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+        <Link href="/browse?nearby=1" className="btn-primary">Find by postcode</Link>
         <Link href="/browse" className="btn-secondary">
           Browse all workspaces
         </Link>
-        <Link href="/add-listing" className="btn-primary">
+        <Link href="/add-listing" className="btn-secondary">
           Add/suggest a facility
         </Link>
       </div>

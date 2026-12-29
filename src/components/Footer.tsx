@@ -3,9 +3,9 @@ import { siteConfig } from "@/lib/site";
 import Link from "next/link";
 
 const exploreLinks = [
-  { href: "/browse", label: "Browse" },
+  { href: "/browse", label: "Find a workshop" },
   { href: "/categories", label: "Categories" },
-  { href: "/workspace-tools", label: "Find & compare" },
+  { href: "/workspace-tools", label: "Compare & costs" },
   { href: "/guides", label: "Guides" },
   { href: "/insights", label: "Insights" },
 ];

@@ -1,3 +1,4 @@
+import { discoveryAreaHref } from "@/lib/areas";
 import { SponsoredPlacement } from "@/components/SponsoredPlacement";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { GuideCardLink } from "@/components/content/GuideArticle";
@@ -59,7 +60,7 @@ export default function HomePage() {
             </p>
             <HeroSearch categories={categories} sources={locations} listings={addresses} />
             <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-              <Link href="/workspace-tools#nearest" className="section-link">Search by distance <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
+              <Link href="/browse?nearby=1" className="section-link">Search by distance <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
               <Link href="/workspace-tools#compare" className="section-link">Compare workspaces</Link>
               <Link href="/workspace-tools#calculator" className="section-link">Estimate ramp hire cost</Link>
             </div>
@@ -109,23 +110,13 @@ export default function HomePage() {
         </ul>
       </section>
 
-      {featured.length > 0 ? <section className="border-y border-line bg-white">
-        <div className="site-wrap page-section">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <h2 className="section-title">Directory highlights</h2>
-            <Link href="/browse" className="section-link">Browse all workspaces <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
-          </div>
-          <div className="mt-5"><ListingGrid listings={featured} /></div>
-        </div>
-      </section> : null}
-
       {areas.length > 0 ? (
         <section className="site-wrap page-section">
           <h2 className="section-title">Browse by region</h2>
           <ul className="mt-5 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
             {areas.map(({ area, listings }) => (
               <li key={area.id}>
-                <Link href={`/browse?area=${area.id}`} className="card group flex h-full items-center gap-2.5 px-3 py-3.5 sm:px-4">
+                <Link href={discoveryAreaHref(area, listings)} className="card group flex h-full items-center gap-2.5 px-3 py-3.5 sm:px-4">
                   <MapPin aria-hidden="true" className="h-4 w-4 shrink-0 text-accent" />
                   <span className="flex-1 text-sm font-semibold group-hover:text-accent">{area.name}</span>
                   <span className="text-xs text-slate-600" aria-label={`${listings.length} workspaces`}>{listings.length}</span>
@@ -135,6 +126,16 @@ export default function HomePage() {
           </ul>
         </section>
       ) : null}
+
+      {featured.length > 0 ? <section className="border-y border-line bg-white">
+        <div className="site-wrap page-section">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h2 className="section-title">Directory highlights</h2>
+            <Link href="/browse" className="section-link">Browse all workspaces <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
+          </div>
+          <div className="mt-5"><ListingGrid listings={featured} /></div>
+        </div>
+      </section> : null}
 
       <section className="site-wrap pt-2 pb-12">
         <div className="flex flex-wrap items-end justify-between gap-3">

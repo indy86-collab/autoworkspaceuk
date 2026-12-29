@@ -97,7 +97,7 @@ export default function PrivacyPage() {
 
           <h2 className="pt-4 text-xl font-semibold text-navy">Postcode distance search</h2>
           <p>
-            If you use the nearest-workspace tool, the postcode you enter is sent through our server to Postcodes.io to obtain approximate coordinates. We do not store the visitor postcode in our application or send it to our analytics events. The lookup provider may process request information under its own practices. Facility postcode coordinates may be cached to reduce repeat requests.
+            If you use the nearest-workspace tool, the postcode you enter is sent through our server to Postcodes.io to obtain approximate coordinates. We do not retain the visitor postcode on our application server or include it in analytics events. A full postcode entered on the homepage or browse form is transferred temporarily in the browser tab’s session storage and removed when the distance search opens (the handoff expires after one minute). Your comparison shortlist contains only public listing identifiers and is kept in the tab’s session storage until cleared or the session ends. The lookup provider may process request information under its own practices. Facility postcode coordinates may be cached to reduce repeat requests.
           </p>
           <p>Distance search, comparison and estimate events contain only workspace type, counts, public facility identifiers or the rate period. Map links lead to OpenStreetMap, which has its own privacy practices.</p>
           <h2 className="pt-4 text-xl font-semibold text-navy">Sponsored placements</h2>

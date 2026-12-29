@@ -1,4 +1,4 @@
-import { listingsInArea, DISCOVERY_AREAS, type DiscoveryArea } from "@/lib/areas";
+import { hasRegionalCoverage, listingsInArea, DISCOVERY_AREAS, type DiscoveryArea } from "@/lib/areas";
 import { getPublicCategories, HOMEPAGE_CATEGORY_SLUGS, type CategoryDefinition } from "@/lib/categories";
 import { createDirectory } from "@/lib/directory";
 import rawListings from "@/data/listings.json";
@@ -114,4 +114,8 @@ export function getPopulatedDiscoveryAreas(): { area: DiscoveryArea; listings: L
     const listings = listingsInArea(live, area);
     return listings.length > 0 ? [{ area, listings }] : [];
   });
+}
+
+export function getIndexableDiscoveryAreas() {
+  return getPopulatedDiscoveryAreas().filter(({ listings }) => hasRegionalCoverage(listings));
 }

@@ -1,3 +1,6 @@
+import { generateStaticParams as regionParams } from "../src/app/(directory)/region/[slug]/page";
+import { getIndexableDiscoveryAreas, getPopulatedDiscoveryAreas } from "../src/lib/listings";
+import { hasRegionalCoverage } from "../src/lib/areas";
 import fs from "node:fs";
 import path from "node:path";
 import { generateStaticParams as categoryParams } from "../src/app/(directory)/category/[slug]/page";
@@ -97,6 +100,7 @@ function assertMetadata(meta: Metadata, expected: { path: string; index: boolean
   }
   assert(Boolean(meta.openGraph), `${expected.label} is missing Open Graph metadata`);
   assert(Boolean(meta.twitter), `${expected.label} is missing Twitter metadata`);
+  assert(Boolean(meta.openGraph && "images" in meta.openGraph && meta.openGraph.images), `${expected.label} missing social image`);
 }
 
 const rawPath = path.join(process.cwd(), "src/data/listings.json");
@@ -344,6 +348,15 @@ if (vatListing) {
 
 const entries = sitemap();
 const urls = entries.map((entry) => entry.url);
+assert(new Set(urls).size === urls.length, "Sitemap includes duplicate URLs");
+for (const { area, listings } of getPopulatedDiscoveryAreas()) {
+  const indexable = hasRegionalCoverage(listings);
+  assert(urls.some(url => url.endsWith(`/region/${area.id}`)) === indexable, `${area.id} sitemap coverage mismatch`);
+  assert(regionParams().some(p => p.slug === area.id) === indexable, `${area.id} regional route coverage mismatch`);
+}
+assert(getIndexableDiscoveryAreas().every(r => r.listings.every(l => l.publish_status === "live")), "Regional pages include hidden listing");
+assert(getPopulatedDiscoveryAreas().find(r => r.area.id === "london-south-east")?.listings.some(l => l.address.region === "Greater London") === true, "Greater London missing from area discovery");
+assert(getPopulatedDiscoveryAreas().find(r => r.area.id === "north-east")?.listings.some(l => l.address.region === "Tyne & Wear") === true, "Tyne & Wear missing from area discovery");
 assert(urls.some((url) => url.endsWith("/")), "Sitemap is missing the homepage");
 assert(urls.some((url) => url.endsWith("/categories")), "Sitemap is missing categories");
 assert(urls.some((url) => url.endsWith("/about")), "Sitemap is missing about");

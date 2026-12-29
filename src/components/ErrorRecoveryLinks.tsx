@@ -6,6 +6,7 @@ export function ErrorRecoveryLinks() {
       <Link href="/" className="btn-primary">
         Homepage
       </Link>
+      <Link href="/browse?nearby=1" className="btn-secondary">Find by postcode</Link>
       <Link href="/browse" className="btn-secondary">
         Browse
       </Link>

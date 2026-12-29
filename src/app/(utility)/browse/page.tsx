@@ -1,3 +1,10 @@
+import Link from "next/link";
+import { NearbyFinder } from "@/components/NearbyFinder";
+import { ComparisonTray } from "@/components/ComparisonControls";
+import { getToolData } from "@/lib/workspace-tool-data";
+import { nearbyDestination } from "@/lib/nearby-navigation";
+import { normalisePostcode } from "@/lib/workspace-tools";
+import { directoryQueryToSearchParams, EQUIPMENT_FILTERS } from "@/lib/search";
 import { EmptyResults } from "@/components/EmptyResults";
 import { BrowseSort } from "@/components/BrowseSort";
 import { ListingGrid } from "@/components/ListingGrid";
@@ -29,11 +36,21 @@ export default async function BrowsePage(props: PageProps<"/browse">) {
   const query = parseDirectoryQuery(searchParams);
   const sort = parseSortId(searchParams.sort);
   const live = getLiveListings();
+  const legacyPostcode = normalisePostcode(query.location) ?? "";
+  if (legacyPostcode || searchParams.nearby === "1") {
+    const data = getToolData();
+    const allowed = new Set(filterListings(live, { ...query, category: "", location: "", area: "", region: "" }).map(l => l.slug));
+    const description = [query.audience === "consumer" ? "Private customers" : query.audience === "trade" ? "Trade customers" : "", query.price ? "Published price" : "", ...query.equipment.map(id => EQUIPMENT_FILTERS.find(f => f.id === id)?.label ?? id)].filter(Boolean).join(" · ");
+    return <div className="site-wrap py-7 sm:py-10"><h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">Workspaces near you</h1><p className="mt-2 text-slate-600">Compare verified UK facilities by distance, equipment and published prices.</p><div className="mt-6"><NearbyFinder listings={data.listings.filter(l => allowed.has(l.slug))} categories={data.categories} initialCategory={data.categories.some(c => c.slug === query.category) ? query.category : ""} auto legacyPostcode={legacyPostcode} cleanHref={nearbyDestination(directoryQueryToSearchParams(query)).href} filterDescription={description}/></div></div>;
+  }
+
   const listings = sortListings(filterListings(live, query), sort);
   const filtered = hasActiveQuery(query);
   const area = query.area ? getDiscoveryArea(query.area) : undefined;
   const category = publicCategoryOf(query.category);
   const heading = category?.name ?? "Browse workspace";
+  const distanceParams = directoryQueryToSearchParams({ ...query, location: "", region: "", area: "" });
+  distanceParams.set("nearby", "1");
   const suggestions = listings.length === 0 ? fallbackListings(live, query, 3) : [];
   const sources = getLocationSuggestionSources();
   const suggestionAddresses = live.map((listing) => listing.address);
@@ -58,6 +75,8 @@ export default async function BrowsePage(props: PageProps<"/browse">) {
           listings={suggestionAddresses}
         />
         <div className="min-w-0">
+          <Link href={`/browse?${distanceParams}`} className="btn-secondary mb-3">Find by postcode and distance</Link>
+          <ComparisonTray />
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line pb-3">
             <p className="font-semibold text-navy" role="status">
               {filtered ? `${listings.length} verified ${listings.length === 1 ? "workspace" : "workspaces"}` : publishedCountLabel(listings)}

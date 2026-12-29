@@ -2,6 +2,7 @@
 
 import { LocationField } from "@/components/LocationField";
 import type { LocationSuggestion, SuggestionAddress } from "@/lib/location-suggestions";
+import { handoffPostcode, nearbyDestination } from "@/lib/nearby-navigation";
 import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import type { FormEvent } from "react";
@@ -34,8 +35,9 @@ export function HeroSearch({
       }
     }
 
-    const query = params.toString();
-    router.push(query ? `/browse?${query}` : "/browse");
+    const destination = nearbyDestination(params);
+    if (destination.postcode) handoffPostcode(destination.postcode);
+    router.push(destination.href);
   }
 
   return (
@@ -64,9 +66,10 @@ export function HeroSearch({
         </div>
         <button type="submit" className="btn-primary h-11 min-[440px]:col-span-2">
           <Search aria-hidden="true" className="h-4 w-4" />
-          Search workspaces
+          Find workspaces
         </button>
       </div>
+      <p className="mt-2 text-xs text-slate-600">Enter a full UK postcode to sort by distance, or a town to browse locally.</p>
     </form>
   );
 }

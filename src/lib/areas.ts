@@ -7,14 +7,14 @@ export interface DiscoveryArea {
 }
 
 /**
- * Broad UK areas used for homepage discovery. Links go to /browse, not to
- * location SEO pages. Only areas with live listings should be shown.
+ * Broad UK areas used for homepage discovery. Only areas with live listings should be shown.
+ * Indexable regional pages require substantive live directory coverage.
  */
 export const DISCOVERY_AREAS: readonly DiscoveryArea[] = [
   {
     id: "london-south-east",
     name: "London & South East",
-    regions: ["Greater London / Surrey", "Kent", "Hampshire", "West Sussex", "Buckinghamshire", "Oxfordshire"],
+    regions: ["Greater London", "Greater London / Surrey", "Kent", "Hampshire", "West Sussex", "Buckinghamshire", "Oxfordshire"],
   },
   {
     id: "midlands",
@@ -37,7 +37,7 @@ export const DISCOVERY_AREAS: readonly DiscoveryArea[] = [
   {
     id: "north-east",
     name: "North East",
-    regions: ["County Durham"],
+    regions: ["County Durham", "Tyne & Wear"],
   },
   {
     id: "east-of-england",
@@ -77,4 +77,13 @@ export function listingInArea(listing: Listing, area: DiscoveryArea): boolean {
 
 export function listingsInArea(listings: readonly Listing[], area: DiscoveryArea): Listing[] {
   return listings.filter((listing) => listingInArea(listing, area));
+}
+
+/** Avoid thin location pages: at least three live facilities in two distinct towns. */
+export function hasRegionalCoverage(listings: readonly Listing[]): boolean {
+  return listings.length >= 3 && new Set(listings.map(l => l.address.city.trim().toLowerCase())).size >= 2;
+}
+
+export function discoveryAreaHref(area: DiscoveryArea, listings: readonly Listing[]): string {
+  return hasRegionalCoverage(listings) ? `/region/${area.id}` : `/browse?area=${area.id}`;
 }

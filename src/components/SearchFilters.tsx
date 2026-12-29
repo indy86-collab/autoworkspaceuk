@@ -1,5 +1,6 @@
 "use client";
 
+import { handoffPostcode, nearbyDestination } from "@/lib/nearby-navigation";
 import { LocationField } from "@/components/LocationField";
 import type { LocationSuggestion, SuggestionAddress } from "@/lib/location-suggestions";
 import type { SortId } from "@/lib/ranking";
@@ -54,8 +55,9 @@ export function SearchFilters({
       next.area = "";
       next.region = "";
     }
-    const params = directoryQueryToSearchParams(next, sort).toString();
-    router.push(params ? `/browse?${params}` : "/browse");
+    const destination = nearbyDestination(directoryQueryToSearchParams(next, sort));
+    if (destination.postcode) handoffPostcode(destination.postcode);
+    router.push(destination.href);
   }
 
   return (

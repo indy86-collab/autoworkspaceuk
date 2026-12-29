@@ -31,6 +31,7 @@ export function buildMetadata({
   const robots = { index, follow: follow ?? index };
 
   return {
+    metadataBase: new URL(siteConfig.url),
     title,
     description,
     alternates: {
@@ -44,9 +45,11 @@ export function buildMetadata({
       siteName: siteConfig.name,
       locale: "en_GB",
       type: "website",
+      images: [{ url: `${siteConfig.url}/opengraph-image`, width: 1200, height: 630, alt: "AutoWorkspace UK" }],
     },
     twitter: {
       card: "summary_large_image",
+      images: [`${siteConfig.url}/twitter-image`],
       title: fullTitle,
       description,
     },

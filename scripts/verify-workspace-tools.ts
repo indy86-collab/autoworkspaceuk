@@ -1,3 +1,5 @@
+import { nearbyDestination } from "../src/lib/nearby-navigation";
+import { sanitiseComparison } from "../src/lib/comparison";
 import { activeListingNotice } from "../src/lib/listing-notices";
 import assert from "node:assert/strict";
 import { normalisePostcode, parseCoordinates, rankDistances, distanceMiles, hireOptions, estimateHire } from "../src/lib/workspace-tools";
@@ -9,6 +11,11 @@ import rawSponsorships from "../src/data/sponsorships.json";
 import { POST } from "../src/app/api/nearby/route";
 
 async function main() {
+  const destination = nearbyDestination(new URLSearchParams("location=SW1A+1AA&category=rent-a-ramp&audience=consumer&price=listed&area=midlands&equipment=tools&sort=price"));
+  assert.equal(destination.postcode, "SW1A 1AA");
+  assert.equal(destination.href, "/browse?category=rent-a-ramp&audience=consumer&price=listed&equipment=tools&nearby=1");
+  assert.equal(nearbyDestination(new URLSearchParams("location=London")).href, "/browse?location=London");
+  assert.deepEqual(sanitiseComparison(["pit-start", "pit-start", "<script>", "one", "two", "three"]), ["pit-start", "one", "two"]);
   assert.equal(normalisePostcode("sw1a1aa"), "SW1A 1AA");
   assert.equal(normalisePostcode("AB12"), null);
   assert.equal(normalisePostcode("<script>"), null);
